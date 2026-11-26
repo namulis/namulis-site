@@ -131,6 +131,8 @@ button.ln[hidden]{display:none}
 .sfc i{font-style:normal;display:inline-block;width:1em;text-align:center;padding:.36em 0 .32em;background:rgba(239,231,212,.075);border-radius:2px;color:var(--ink);position:relative;line-height:1}
 .sfc i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(15,35,28,.65)}
 .sfc.v i{color:var(--acc)}
+.sf.rt{margin-top:.6em}
+.sf.rt .sfr.cur .sfc i{color:var(--acc);background:rgba(209,168,102,.12)}
 .lab.n.hi{color:var(--acc);font-size:calc(var(--fh2)*1.35)}
 @media (max-aspect-ratio:1/1){
  .t-left.has-fam{grid-template:"t" auto "v" 1fr "f" auto}
@@ -139,6 +141,7 @@ button.ln[hidden]{display:none}
  .sf{font-size:calc(var(--fm)*1.25)}
  .has-fam .dk{display:none}
  .routes.ex li:nth-child(n+4){display:none}
+ .sf.rt .sfr:nth-child(n+3){display:none}
  .routes.ex li{flex-direction:row;gap:.7em}
  .dk2{display:none}
  .lab.wp.wide span{font-size:calc(var(--fb)*.95)}
@@ -282,16 +285,8 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
   <p class="kick rv">III &nbsp;·&nbsp; South to South</p>
   <h2 class="h1 split">The next great routes run South to South.</h2>
   <p class="lede rv" style="--d:6">Capital, know-how and trade between markets that rarely sit at the same table.</p>
-  <p class="cap rv" style="--d:8;margin-top:1.6em">For example</p>
-  <ul class="routes ex rv" style="--d:9">
-   <li><b>Peru → Zambia</b>Copper</li>
-   <li><b>Indonesia → Gabon</b>Rubber</li>
-   <li><b>Venezuela ↔ Nigeria</b>Energy value chains</li>
-   <li><b>Singapore → Djibouti</b>Ports and maritime</li>
-   <li><b>Japan → West Africa</b>Trading houses</li>
-   <li><b>Morocco → West Africa</b>Trade and logistics</li>
-   <li><b>Mauritius → Madagascar</b>The Indian Ocean</li>
-  </ul>
+  <p class="cap rv" style="--d:8;margin-top:1.8em">Routes we are charting</p>
+  <div class="sf rt rv" style="--d:9" id="rtboard"></div>
  </div><div class="vis" data-k="v"></div></div>
 </section>
 
@@ -320,8 +315,8 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 <section class="beat" data-layout="possible" data-tone="night" data-ch="4" data-chord="5" data-swell>
  <div class="frame t-bot"><div class="vis" data-k="v"></div><div class="txt">
   <p class="kick rv">V &nbsp;·&nbsp; What’s possible</p>
-  <h2 class="h0 split halo">Why not?</h2>
-  <p class="lede rv halo" style="--d:5">Every one of these starts as a private conversation.</p>
+  <h2 class="h1 split halo">Most South–South routes have yet to be built.</h2>
+  <p class="h0 it rv halo" style="--d:8;margin-top:.25em">Why not?</p>
  </div></div>
 </section>
 
@@ -469,7 +464,7 @@ function step(dt){
   let ax=dx*k-V[i2]*DAMP*sq-dy*sw,ay=dy*k-V[i2+1]*DAMP*sq+dx*sw;
   const mdx=x-mx,mdy=y-my,md2=mdx*mdx+mdy*mdy;if(md2<8100){const md=Math.sqrt(md2)+.01,f=(1-md/90)*2600/md;ax+=mdx*f;ay+=mdy*f}
   V[i2]+=ax*dt;V[i2+1]+=ay*dt;
-  if(RM){X[i2]=tx;X[i2+1]=ty}else{X[i2]=x+V[i2]*dt;X[i2+1]=y+V[i2+1]*dt}
+  if(RM){X[i2]=tx;X[i2+1]=ty}else if(o.direct&&age>o.direct){const f=1-Math.exp(-dt*24);V[i2]=dx*f/Math.max(dt,1e-3);V[i2+1]=dy*f/Math.max(dt,1e-3);X[i2]=x+dx*f;X[i2+1]=y+dy*f}else{X[i2]=x+V[i2]*dt;X[i2+1]=y+V[i2+1]*dt}
  }
 }
 
@@ -627,7 +622,8 @@ L.lever=e=>{const b=e.rect('v'),pal=e.pal,Lb=Math.min(b.w*.92,b.h*1.9),px=b.x+b.
 
 /* globe */
 let GLAM=-80,GPHI=18,gcL=1,gsL=0,gcP=1,gsP=0;
-const ROUTES=[['Lima','Kitwe','Copper','Lima','Copperbelt'],['Medan','Libreville','Rubber','Medan','Libreville'],['Caracas','Lagos','Energy','Caracas','Lagos'],['Singapore','Djibouti','Ports & maritime','Singapore','Djibouti'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo']];
+const ROUTES=[['Caracas','Lagos','Energy','Caracas','Lagos','VENEZUELA → NIGERIA','ENERGY'],['Lima','Kitwe','Copper','Lima','Copperbelt','PERU → ZAMBIA','COPPER'],['SaoPaulo','Luanda','Agribusiness','São Paulo','Luanda','BRAZIL → ANGOLA','AGRIBUSINESS'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar','MOROCCO → SENEGAL','LOGISTICS'],['Dubai','Nairobi','Gulf capital','Dubai','Nairobi','UAE → KENYA','GULF CAPITAL'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo','MAURITIUS → MADAGASCAR','INDIAN OCEAN'],['Medan','Libreville','Rubber','Medan','Libreville','INDONESIA → GABON','RUBBER'],['Bangkok','Dar','Agri-food','Bangkok','Dar es Salaam','THAILAND → TANZANIA','AGRI-FOOD'],['Singapore','Djibouti','Ports & maritime','Singapore','Djibouti','SINGAPORE → DJIBOUTI','MARITIME'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan','JAPAN → CÔTE D’IVOIRE','TRADING']];
+let GACT={m:-1,ri:0};
 
 const V3=(lo,la)=>[Math.cos(la*D2R)*Math.cos(lo*D2R),Math.cos(la*D2R)*Math.sin(lo*D2R),Math.sin(la*D2R)];
 const ARCS=ROUTES.map(r=>{const A=V3(...CITY[r[0]]),B=V3(...CITY[r[1]]),om=Math.acos(clamp(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1)),M=60,pts=[];
@@ -639,10 +635,14 @@ L.globe=e=>{const b=e.rect('v'),pal=e.pal,cx=b.x+b.w/2,cy=b.y+b.h/2,R=Math.min(b
  const CA=new Float32Array(n),SA=new Float32Array(n),CO=new Float32Array(n),SO=new Float32Array(n);
  for(let j=0;j<n;j++){const isL=j<lp.n,lo=isL?lp.lo[j]:oc.lo[j-lp.n],la=isL?lp.la[j]:oc.la[j-lp.n];CA[j]=Math.cos(la*D2R);SA[j]=Math.sin(la*D2R);CO[j]=Math.cos(lo*D2R);SO[j]=Math.sin(lo*D2R);
   if(isL){sc(o,j,pal.cream,.88);o.s[j]=P?1.7:2.15}else{sc(o,j,pal.green,.3);o.s[j]=P?1.1:1.35}o.p[2*j]=cx;o.p[2*j+1]=cy}
- const CHO=[0,2,5,1,6,3,4],STEP=.95,RT=ri=>1.2+CHO.indexOf(ri)*STEP,T7=1.2+6*STEP+1.7,lamAt=t=>t<T7?-14+3.4*t-34*(1-ss(0,1.8,t)):-14+3.4*T7+(t-T7)*6;
- GLAM=lamAt(0);GPHI=9;
+ const NRt=ROUTES.length,SEQ=[...Array(NRt).keys(),...[...Array(NRt-2).keys()].map(x=>NRt-2-x)],STEP=1.7,T0=1.0,MIDS=ARCS.map(p=>p[30]);
+ const actAt=t=>{const m=Math.max(0,Math.floor((t-T0)/STEP));return{m,ri:SEQ[m%SEQ.length],f:(t-T0)/STEP-m}};
+ const lamAt=t=>{if(t<T0)return MIDS[SEQ[0]][0]-40*(1-ss(0,T0,t));const A=actAt(t),pv=A.m>0?SEQ[(A.m-1)%SEQ.length]:SEQ[0],l0=MIDS[pv][0],l1=MIDS[A.ri][0],d=((l1-l0+540)%360)-180;return l0+d*ss(0,.5,A.f)};
+ const phiAt=t=>{if(t<T0)return 10;const A=actAt(t),pv=A.m>0?SEQ[(A.m-1)%SEQ.length]:SEQ[0],p0=clamp(MIDS[pv][1],-22,34)*.65+5,p1=clamp(MIDS[A.ri][1],-22,34)*.65+5;return lerp(p0,p1,ss(0,.5,A.f))};
+ const firstOn=ri=>T0+SEQ.indexOf(ri)*STEP;
+ GLAM=lamAt(0);GPHI=10;
  const setTrig=()=>{GLAM=((GLAM+540)%360)-180;gcL=Math.cos(GLAM*D2R);gsL=Math.sin(GLAM*D2R);gcP=Math.cos(GPHI*D2R);gsP=Math.sin(GPHI*D2R)};
- o.tick=tt=>{GLAM=lamAt(tt);GPHI=9;setTrig()};
+ o.tick=tt=>{GLAM=lamAt(tt);GPHI=phiAt(tt);setTrig();const A=actAt(tt);GACT=tt<T0?{m:-1,ri:SEQ[0]}:{m:A.m,ri:A.ri}};
  setTrig();
  o.dyn=(j,tt,out)=>{const sdl=SO[j]*gcL-CO[j]*gsL,cdl=CO[j]*gcL+SO[j]*gsL,x=CA[j]*sdl,y=gcP*SA[j]-gsP*CA[j]*cdl,z=gsP*SA[j]+gcP*CA[j]*cdl;out[0]=cx+R*x;out[1]=cy-R*y;out[2]=z>0?.28+.72*z:.08};
  const pr=(lo,la,h)=>{const ca=Math.cos(la*D2R),sa=Math.sin(la*D2R),co=Math.cos(lo*D2R),so=Math.sin(lo*D2R),sdl=so*gcL-co*gsL,cdl=co*gcL+so*gsL,x=ca*sdl,y=gcP*sa-gsP*ca*cdl,z=gsP*sa+gcP*ca*cdl;return[cx+R*h*x,cy-R*h*y,z,z>0||(x*x+y*y)*h*h>1]};
@@ -650,13 +650,14 @@ L.globe=e=>{const b=e.rect('v'),pal=e.pal,cx=b.x+b.w/2,cy=b.y+b.h/2,R=Math.min(b
  o.fx=(c,tt,a)=>{const LB=[];const free=(x,y,w)=>{for(const r of LB)if(Math.abs(r[0]-x)<(r[2]+w)/2+6&&Math.abs(r[1]-y)<16)return false;LB.push([x,y,w]);return true};
   const g=c.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.16);g.addColorStop(0,rgba(pal.green,0));g.addColorStop(.4,rgba(pal.green,.12*a));g.addColorStop(1,rgba(pal.green,0));c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.16,0,TAU);c.fill();
   c.strokeStyle=rgba(pal.cream,.09*a);c.lineWidth=1;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();
-  GXA.forEach((pts,m)=>{const t0=T7-.8+m*.3,gr=ss(t0,t0+.9,tt);if(gr<=0)return;const P_=drawArc(c,pts,gr,pal.cream,.24*a,.8);if(gr>=1&&m%3===0){const u=(tt*.14+m*.27)%1,p=P_[Math.floor(u*(P_.length-1))];if(p[3]){c.fillStyle=rgba(pal.cream,.5*a);c.beginPath();c.arc(p[0],p[1],1.6,0,TAU);c.fill()}}});
-  ARCS.forEach((pts,ri)=>{const t0=RT(ri),gr=ss(t0,t0+.75,tt);if(gr<=0)return;const w=ss(t0,t0+.2,tt)*(1-ss(t0+1.6,t0+2.1,tt)),al=a*Math.max(.5,w);const P_=drawArc(c,pts,gr,pal.br,al,w>.3?1.7:1.2);
-   if(gr>=1){const u=(tt*.16+ri*.37)%1;for(let m=0;m<11;m++){const s=Math.floor((u-m*.011)*(P_.length-1));if(s<0)break;const p=P_[s];if(!p[3])continue;c.fillStyle=rgba(pal.cream,a*.85*(1-m/11));c.beginPath();c.arc(p[0],p[1],2.3*(1-m/15),0,TAU);c.fill()}}
-   for(let ww=0;ww<2;ww++){const cc=CITY[ROUTES[ri][ww]],q=pr(cc[0],cc[1],1);if(q[2]<.03)continue;const ea=a*Math.min(1,q[2]*3)*Math.max(.45,w);c.fillStyle=rgba(pal.br,ea);c.beginPath();c.arc(q[0],q[1],w>.3?3.2:2.3,0,TAU);c.fill();
+  GXA.forEach((pts,m)=>{const t0=3+m*.55,gr=ss(t0,t0+.9,tt);if(gr<=0)return;const P_=drawArc(c,pts,gr,pal.cream,.22*a,.8);if(gr>=1&&m%3===0){const u=(tt*.14+m*.27)%1,p=P_[Math.floor(u*(P_.length-1))];if(p[3]){c.fillStyle=rgba(pal.cream,.5*a);c.beginPath();c.arc(p[0],p[1],1.6,0,TAU);c.fill()}}});
+  const A=actAt(tt);
+  ARCS.forEach((pts,ri)=>{const t1=firstOn(ri),gr=ss(t1,t1+.8,tt);if(gr<=0)return;const isA=tt>=T0&&A.ri===ri,w=isA?ss(0,.12,A.f)*(1-ss(.85,1,A.f)):0,al=a*Math.max(.45,w);const P_=drawArc(c,pts,gr,pal.br,al,w>.3?1.8:1.15);
+   if(gr>=1){const u=(tt*.16+ri*.37)%1;for(let m=0;m<11;m++){const s_=Math.floor((u-m*.011)*(P_.length-1));if(s_<0)break;const p=P_[s_];if(!p[3])continue;c.fillStyle=rgba(pal.cream,a*.8*(1-m/11));c.beginPath();c.arc(p[0],p[1],2.2*(1-m/15),0,TAU);c.fill()}}
+   for(let ww=0;ww<2;ww++){const cc=CITY[ROUTES[ri][ww]],q=pr(cc[0],cc[1],1);if(q[2]<.03)continue;const ea=a*Math.min(1,q[2]*3)*Math.max(.45,w);c.fillStyle=rgba(pal.br,ea);c.beginPath();c.arc(q[0],q[1],w>.3?3.2:2.2,0,TAU);c.fill();
     if(w>.05){pulse(c,q[0],q[1],tt+ww*1.3,pal.br,ea,P?16:24);const right=q[0]<cx+R*.55,lab=ROUTES[ri][3+ww].toUpperCase(),lw=lab.length*fmPx()*.75,lx=q[0]+(right?10+lw/2:-10-lw/2);if(free(lx,q[1],lw))ctext(c,lab,q[0]+(right?10:-10),q[1],pal.cream,ea*w,right?'left':'right')}}
    if(w>.1){const m=P_[30];if(m[3])ctext(c,ROUTES[ri][2].toUpperCase(),m[0],m[1]-14,pal.br,a*w,'center')}})};
- o.glow=.55;o.dust=.08;o.amp=.12;o.stiff=4;return o};
+ o.glow=.55;o.dust=.08;o.amp=.12;o.direct=1.7;return o};
 
 const WORDS=['Nigeria','Banking','Djibouti','Fertiliser','Guinea','Film & TV','Zambia','Clean energy','Tanzania','Agribusiness','Ghana','Côte d’Ivoire'];
 L.numbers=e=>{const pal=e.pal,strs=['$300M+','39','12','$60M+'],cc=[pal.green,pal.green,pal.green,pal.ox],rs=strs.map((s,i)=>e.rect('n'+i)),wr=e.rect('w');
@@ -703,7 +704,7 @@ L.possible=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b),lp=mapPts(Math.floor(N*
  o.glow=.55;o.dust=.06;o.amp=.12;return o};
 
 const FEWD=[[.15,.3],[.36,.78],[.55,.2],[.79,.68],[.9,.27]],FEWP=[[.2,.13],[.78,.25],[.22,.56],[.8,.64],[.44,.9]];
-const PLAB=['Family group','Corporate','Sovereign','Family group','Investor'],FORD=[0,2,4,3,1];
+const PLAB=['Family groups','Local corporates','Sovereigns','Multinationals','Investors'],FORD=[0,2,4,3,1];
 let NAMS={x:0,y:0,rings:0,set:false};
 L.few=e=>{const b=e.rect('v'),pal=e.pal,k=e.arg,inG=e.prevGrp==='few';
  const cs=(P?FEWP:FEWD).map(c=>[b.x+b.w*c[0],b.y+b.h*c[1]]),Rc=Math.min(b.w,b.h)*(P?.055:.06);
@@ -755,7 +756,7 @@ L.few=e=>{const b=e.rect('v'),pal=e.pal,k=e.arg,inG=e.prevGrp==='few';
    const g=ss(1.2,2.6,tt)*a;cs.forEach((p,i)=>{c.strokeStyle=rgba(pal.br,.26*g);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(NX,NY);c.stroke();for(let d=0;d<3;d++){const f=(tt*.38+i*.21+d*.33)%1,x=lerp(p[0],NX,f),y=lerp(p[1],NY,f);c.fillStyle=rgba(pal.cream,.9*g*Math.sin(Math.PI*f));c.beginPath();c.arc(x,y,2,0,TAU);c.fill()}})}
   ctext(c,'NAMULIS',NX,NY+Rn*NSC*2.1+fmPx()*1.4,pal.br,.95*a*NA,'center')};
  if(k<2)o.labs=cs.map((p,i)=>({x:p[0],y:p[1]+Rc*1.4,an:'tc',c:'m c'+(inG?' still':''),h:PLAB[i],d:.5+i*.15}));
- o.glow=k===2?.85:.6;o.dust=k===2?.02:.05;o.amp=.1;o.keepFx=false;o.stiff=k===2?1:5;return o};
+ o.glow=k===2?.85:.6;o.dust=k===2?.02:.05;o.amp=.1;o.keepFx=false;if(k<2)o.direct=1.5;return o};
 
 L.close=e=>{const b=e.rect('wm'),pal=e.pal,bb={x:b.x+b.w*.06,y:b.y+b.h*(P?.36:.2),w:b.w*.88,h:b.h*(P?.22:.5)};const st=textPts('NAMULIS',bb,Math.floor(N*(P?.55:.62)),{cap:.72});const o=mk(st.n);o.p.set(st.p);
  for(let j=0;j<st.n;j++){sc(o,j,rnd(j*3.1)<.07?pal.br:pal.cream,.95);o.s[j]=st.step*.8}
@@ -850,6 +851,14 @@ $('#fs').onclick=e=>{e.stopPropagation();fs()};
   if(step<0){step=0;t0=now;rows.forEach((rw,r)=>{rw.target=SFD[r%SFD.length];rw.from=now+1.1+r*.22})}
   else{const st=Math.floor((now-t0)/3);if(st>step){step=st;rows.forEach((rw,r)=>{rw.target=SFD[(r+step*ROWS)%SFD.length];rw.from=now+r*.16})}}
   rows.forEach(rw=>{if(!rw.target||now<rw.from)return;rw.cols.forEach((cells,ci)=>{const txt=pad(rw.target[ci],W_[ci]);cells.forEach((cell,q)=>{const settle=rw.from+.3+q*.035+ci*.1;let ch=now>=settle?txt[q]:CH[(Math.random()*CH.length)|0];if(ch===' ')ch=' ';if(cell.textContent!==ch)cell.textContent=ch})})})},50)})();
+
+/* ---------- route board ---------- */
+(()=>{const host=$('#rtboard');if(!host)return;const beat=host.closest('.beat'),W_=[22,12],ROWS=4,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rows=[];
+ for(let r=0;r<ROWS;r++){const row=document.createElement('div');row.className='sfr'+(r===0?' cur':'');row.style.setProperty('--i',r);const cols=W_.map((w,ci)=>{const c=document.createElement('span');c.className='sfc'+(ci===1?' c':'');const cells=[];for(let q=0;q<w;q++){const i=document.createElement('i');i.textContent=' ';c.appendChild(i);cells.push(i)}row.appendChild(c);return cells});host.appendChild(row);rows.push({cols,target:null,from:0})}
+ const pad=(t,w)=>{t=t.slice(0,w);return t+' '.repeat(w-t.length)};let lastM=-2;
+ setInterval(()=>{if(!beat.classList.contains('on')){lastM=-2;return}const now=performance.now()/1000;
+  if(GACT.m!==lastM){const first=lastM===-2;lastM=GACT.m;rows.forEach((rw,r)=>{const ri=(GACT.ri+r)%ROUTES.length;rw.target=[ROUTES[ri][5],ROUTES[ri][6]];rw.from=now+(first?1.0:0)+r*.12})}
+  rows.forEach(rw=>{if(!rw.target||now<rw.from)return;rw.cols.forEach((cells,ci)=>{const txt=pad(rw.target[ci],W_[ci]);cells.forEach((cell,q)=>{const settle=rw.from+.25+q*.025+ci*.1;let ch=now>=settle?txt[q]:CH[(Math.random()*CH.length)|0];if(ch===' ')ch=' ';if(cell.textContent!==ch)cell.textContent=ch})})})},50)})();
 
 /* ---------- boot ---------- */
 splitWords();resize();

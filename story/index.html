@@ -109,12 +109,33 @@ button.ln[hidden]{display:none}
 .hint{margin-top:1.4em;opacity:.75}
 .mail{user-select:text;-webkit-user-select:text;cursor:text;color:var(--ink);letter-spacing:.08em}
 
+/* family panel */
+.fam{position:absolute;left:0;bottom:0;z-index:4;width:min(31%,30rem)}
+.fam .kick{margin-bottom:.8em}
+.fam ul{list-style:none}
+.fam li{display:flex;align-items:baseline;gap:.75em;padding:.42em 0;border-top:1px solid var(--rule);opacity:0;transform:translateX(-.7em);filter:blur(4px);transition:opacity .3s,transform .3s,filter .3s}
+.beat.on .fam li{opacity:1;transform:none;filter:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(1.3s + var(--i)*.4s),transform .8s cubic-bezier(.2,.7,.2,1) calc(1.3s + var(--i)*.4s),filter .6s ease calc(1.3s + var(--i)*.4s)}
+.fam b{font-weight:400;font-size:var(--fb);color:var(--ink);white-space:nowrap}
+.fam i{font:400 var(--fm)/1.2 Plex,monospace;letter-spacing:.05em;color:var(--ink2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam span{font:500 var(--fm)/1 Plex,monospace;letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.beat.on .fam span{animation:famflash 1.6s ease calc(1.5s + var(--i,0)*.4s) both}
+@keyframes famflash{0%{color:#fff;text-shadow:0 0 14px rgba(209,168,102,.95)}100%{color:var(--acc);text-shadow:none}}
+.has-fam>.txt{padding-bottom:calc(var(--u)*9)}
+@media (max-aspect-ratio:1/1){.fam{width:100%;bottom:0}.has-fam>.txt{padding-bottom:0}.fam li{padding:.32em 0}}
+/* sectors */
+.sectors{position:absolute;left:0;top:0;z-index:3;list-style:none;font:500 var(--fm)/1 Plex,monospace;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.sectors li{opacity:0;color:var(--ink2);padding:.55em 0}
+.beat.on .sectors li{animation:etch 1.3s ease calc(1.4s + var(--i)*.24s) forwards,glint 10s ease-in-out calc(4s + var(--i)*.8s) infinite}
+@keyframes etch{from{opacity:0;letter-spacing:.55em;filter:blur(3px)}to{opacity:.62;letter-spacing:.2em;filter:none}}
+@keyframes glint{0%,100%{color:var(--ink2);text-shadow:none}5%{color:#E2BE7E;text-shadow:0 0 12px rgba(209,168,102,.7)}13%{color:var(--ink2);text-shadow:none}}
+@media (max-aspect-ratio:1/1){.sectors{top:auto;bottom:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.1em}.sectors li{padding:.35em 0}}
 /* numbers */
-.nums{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5% 7%;padding:2% 0}
+.nums{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1.25fr;gap:4% 7%;padding:1% 0}
+.wordz{grid-column:1/-1;border-top:1px solid var(--rule)}
 .cell{display:grid;grid-template-rows:1fr auto;min-height:0}
 .cell .vis{min-height:0}
 .cell .cap{margin-top:.6em}
-@media (max-aspect-ratio:1/1){.nums{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:3%;padding:0}.cell .cap{margin-top:.3em}}
+@media (max-aspect-ratio:1/1){.nums{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1.5fr;gap:3% 5%;padding:0}.cell .cap{margin-top:.3em}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(.55em);filter:blur(5px);transition:opacity .35s ease,transform .35s ease,filter .35s ease}
@@ -178,57 +199,57 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 <section class="beat" id="b0" data-layout="open" data-tone="night" data-ch="-1" data-chord="0">
  <div class="frame t-open"><div class="txt">
   <p class="kick rv">Namulis</p>
-  <h1 class="h0 split halo" data-d="2">An exchange shows you part of an economy.</h1>
-  <p class="lede it rv halo" style="--d:9">This is about the rest.</p>
-  <button class="begin rv" style="--d:12" id="begin">Begin <span aria-hidden="true">→</span></button>
-  <p class="mono hint rv" style="--d:14">Sound on &nbsp;·&nbsp; click, tap or use the arrow keys</p>
+  <h1 class="h0 split halo" data-d="2">Some of the world’s greatest businesses have no share price.</h1>
+  <p class="lede it rv halo" style="--d:11">This is about them.</p>
+  <button class="begin rv" style="--d:14" id="begin">Begin <span aria-hidden="true">→</span></button>
+  <p class="mono hint rv" style="--d:16">Sound on &nbsp;·&nbsp; click, tap or use the arrow keys</p>
  </div></div>
 </section>
 
 <section class="beat" data-layout="ladder" data-arg="0" data-grp="ladder" data-tone="night" data-ch="0" data-chord="0" data-method>
- <div class="frame t-left"><div class="txt">
+ <div class="frame t-left has-fam"><div class="txt">
   <p class="kick rv keep">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split">In the United States, most of the value is in plain sight.</h2>
   <p class="lede rv" style="--d:6">For every $1 on its exchanges, about 60¢ of family-owned enterprise sits off them.</p>
   <p class="legend mono rv keep" style="--d:8"><span><i style="background:#EFE7D4"></i>$1 listed</span><span><i style="background:#D1A866"></i>Off-exchange family enterprise, est.</span></p>
- </div><div class="vis" data-k="v"></div></div>
+ </div><div class="vis" data-k="v"></div><div class="fam"><p class="kick">Family groups &nbsp;·&nbsp; est. fortune</p><ul><li style="--i:0"><b>Koch</b><i>Koch Industries</i><span>~$150bn</span></li><li style="--i:1"><b>Mars</b><i>Mars</i><span>~$143bn</span></li><li style="--i:2"><b>Cargill-MacMillan</b><i>Cargill</i><span>~$74bn</span></li><li style="--i:3"><b>Johnson</b><i>Fidelity</i><span>~$72bn</span></li></ul></div></div>
 </section>
 <section class="beat" data-layout="ladder" data-arg="1" data-grp="ladder" data-tone="night" data-ch="0" data-chord="0" data-method>
- <div class="frame t-left"><div class="txt">
+ <div class="frame t-left has-fam"><div class="txt">
   <p class="kick rv keep">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split">Europe keeps more of it private.</h2>
   <p class="lede rv" style="--d:6">About $1.40 sits off-exchange for every $1 listed.</p>
   <p class="legend mono rv keep" style="--d:8"><span><i style="background:#EFE7D4"></i>$1 listed</span><span><i style="background:#D1A866"></i>Off-exchange family enterprise, est.</span></p>
- </div><div class="vis" data-k="v"></div></div>
+ </div><div class="vis" data-k="v"></div><div class="fam"><p class="kick">Family groups &nbsp;·&nbsp; est. fortune</p><ul><li style="--i:0"><b>Boehringer</b><i>Boehringer Ingelheim</i><span>~$94bn</span></li><li style="--i:1"><b>Aponte</b><i>MSC</i><span>~$90bn</span></li><li style="--i:2"><b>Schwarz</b><i>Lidl, Kaufland</i><span>~$67bn</span></li><li style="--i:3"><b>Ferrero</b><i>Ferrero</i><span>~$46bn</span></li></ul></div></div>
 </section>
 <section class="beat" data-layout="ladder" data-arg="2" data-grp="ladder" data-tone="night" data-ch="0" data-chord="0" data-method>
- <div class="frame t-left"><div class="txt">
+ <div class="frame t-left has-fam"><div class="txt">
   <p class="kick rv keep">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split">Set aside China and India, and the emerging world looks different.</h2>
   <p class="lede rv" style="--d:6">About $1.90 sits off-exchange for every $1 listed.</p>
   <p class="legend mono rv keep" style="--d:8"><span><i style="background:#EFE7D4"></i>$1 listed</span><span><i style="background:#D1A866"></i>Off-exchange family enterprise, est.</span></p>
- </div><div class="vis" data-k="v"></div></div>
+ </div><div class="vis" data-k="v"></div><div class="fam"><p class="kick">Family groups &nbsp;·&nbsp; est. fortune</p><ul><li style="--i:0"><b>Hartono</b><i>Djarum</i><span>~$50bn</span></li><li style="--i:1"><b>Chearavanont</b><i>CP Group</i><span>~$45bn</span></li><li style="--i:2"><b>Yoovidhya</b><i>Red Bull</i><span>~$45bn</span></li></ul></div></div>
 </section>
 <section class="beat" data-layout="ladder" data-arg="3" data-grp="ladder" data-tone="night" data-ch="0" data-chord="0" data-method>
- <div class="frame t-left"><div class="txt">
+ <div class="frame t-left has-fam"><div class="txt">
   <p class="kick rv keep">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split">In Latin America, about $2.45.</h2>
   <p class="lede rv" style="--d:6">Listed companies there are worth 37% of GDP. In the United States, more than twice GDP.</p>
   <p class="legend mono rv keep" style="--d:8"><span><i style="background:#EFE7D4"></i>$1 listed</span><span><i style="background:#D1A866"></i>Off-exchange family enterprise, est.</span></p>
- </div><div class="vis" data-k="v"></div></div>
+ </div><div class="vis" data-k="v"></div><div class="fam"><p class="kick">Family groups &nbsp;·&nbsp; est. fortune</p><ul><li style="--i:0"><b>Safra</b><i>J. Safra Group</i><span>~$21bn</span></li><li style="--i:1"><b>Santo Domingo</b><i>Valorem</i><span>~$17bn</span></li><li style="--i:2"><b>Gilinski</b><i>Grupo Gilinski</i><span>~$15bn</span></li><li style="--i:3"><b>Ermírio de Moraes</b><i>Votorantim</i><span></span></li></ul></div></div>
 </section>
 <section class="beat" data-layout="ladder" data-arg="4" data-grp="ladder" data-tone="night" data-ch="0" data-chord="0" data-method>
- <div class="frame t-left"><div class="txt">
+ <div class="frame t-left has-fam"><div class="txt">
   <p class="kick rv keep">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split">Africa outside Johannesburg: about $3.40.</h2>
   <p class="lede rv" style="--d:6">Nearly six times the American ratio. Most of that value has no ticker, no analyst and no price on any screen.</p>
   <p class="legend mono rv keep" style="--d:8"><span><i style="background:#EFE7D4"></i>$1 listed</span><span><i style="background:#D1A866"></i>Off-exchange family enterprise, est.</span></p>
   <button class="ln rv" style="--d:10" data-open="method">How we estimated this</button>
- </div><div class="vis" data-k="v"></div></div>
+ </div><div class="vis" data-k="v"></div><div class="fam"><p class="kick">Family groups &nbsp;·&nbsp; est. fortune</p><ul><li style="--i:0"><b>Dangote</b><i>Dangote Group</i><span>~$28bn</span></li><li style="--i:1"><b>Sawiris</b><i>NNS Group</i><span>~$17bn</span></li><li style="--i:2"><b>Oppenheimer</b><i>Oppenheimer Generations</i><span>~$11bn</span></li><li style="--i:3"><b>Mansour</b><i>Mansour Group</i><span>~$7bn</span></li></ul></div></div>
 </section>
 
 <section class="beat" data-layout="search" data-tone="night" data-ch="0" data-chord="1" data-swell>
- <div class="frame t-bot"><div class="vis" data-k="v"></div><div class="txt">
+ <div class="frame t-bot"><div class="vis" data-k="v"><ul class="sectors"><li style="--i:0">Mining</li><li style="--i:1">Agribusiness</li><li style="--i:2">Real estate</li><li style="--i:3">Logistics</li><li style="--i:4">Forestry</li><li style="--i:5">Energy</li><li style="--i:6">Financial services</li><li style="--i:7">Consumer</li><li style="--i:8">Healthcare</li><li style="--i:9">Infrastructure</li></ul></div><div class="txt">
   <p class="kick rv">I &nbsp;·&nbsp; Hidden value</p>
   <h2 class="h1 split halo">The best opportunities are not in sight.</h2>
   <p class="lede rv halo" style="--d:6">They sit inside family groups, holding companies and corporate portfolios across the South, with no auction and no data room until someone is asked in.</p>
@@ -298,8 +319,8 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
   <p class="kick rv keep">III &nbsp;·&nbsp; South to South</p>
   <h2 class="h1 split">And five more on the chart.</h2>
   <ul class="routes rv" style="--d:5">
-   <li><b>Colombia ↔ Nigeria</b>Next-generation family groups</li>
-   <li><b>Singapore → Sierra Leone</b>Family capital</li>
+   <li><b>Venezuela ↔ Nigeria</b>Energy value chains and expertise</li>
+   <li><b>Singapore → Djibouti</b>Ports, logistics and maritime</li>
    <li><b>Japan → West Africa</b>Trading houses</li>
    <li><b>Morocco → West Africa</b>Trade and logistics</li>
    <li><b>Mauritius → Madagascar</b>The Indian Ocean</li>
@@ -318,13 +339,14 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
   <div class="cell"><div class="vis" data-k="n1"></div><p class="cap rv" style="--d:9">Investments</p></div>
   <div class="cell"><div class="vis" data-k="n2"></div><p class="cap rv" style="--d:10">Countries</p></div>
   <div class="cell"><div class="vis" data-k="n3"></div><p class="cap rv" style="--d:11">Returned to investors</p></div>
+  <div class="vis wordz" data-k="w"></div>
  </div></div>
 </section>
 <section class="beat" data-layout="cases" data-tone="paper" data-ch="3" data-chord="4">
  <div class="frame t-top"><div class="txt">
   <p class="kick rv">IV &nbsp;·&nbsp; Track record</p>
   <h2 class="h1 split">Some of the work.</h2>
-  <p class="lede rv" style="--d:4">From first-of-their-kind structures to exits and a recovery.</p>
+  <p class="lede rv" style="--d:4">From first-of-their-kind structures to exits and recoveries.</p>
  </div><div class="vis" data-k="v"></div></div>
 </section>
 
@@ -349,6 +371,12 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
   <h2 class="h1 split">What we learn inside them shapes every situation we take on.</h2>
   <p class="lede rv" style="--d:7">Each engagement builds a kind of judgement that no single transaction could.</p>
  </div><div class="vis" data-k="v"></div></div>
+</section>
+<section class="beat" data-layout="few" data-arg="2" data-grp="few" data-tone="night" data-ch="5" data-chord="6" data-swell>
+ <div class="frame t-center"><div class="vis" data-k="v"></div><div class="txt">
+  <p class="kick rv">VI &nbsp;·&nbsp; How we work</p>
+  <h2 class="h0 split halo" style="margin-top:.3em">This is our edge.</h2>
+ </div></div>
 </section>
 
 <section class="beat" data-layout="close" data-tone="night" data-ch="5" data-chord="6" data-swell>
@@ -377,6 +405,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
  <p>Listed market capitalisation, end-2025: SIFMA Capital Markets Fact Book 2026, from WFE data (United States $68.9T; EU $15.5T; UK $5.6T); OECD Africa Capital Markets Report 2026 (emerging markets 68% of GDP; Africa 43%; South Africa nearly 60% of the region’s market capitalisation); OECD Latin American Economic Outlook 2025 (Latin America and the Caribbean 37.4% of GDP, 2024). GDP: IMF World Economic Outlook, 2025.</p>
  <p>Emerging markets ex-China and India are derived from the OECD’s 68% for emerging markets as a whole, removing China (listed companies worth about 80% of GDP) and India (about 125%), which together account for roughly half of emerging-market GDP. Emerging South-East Asia (Malaysia 102% and Thailand 96% of GDP, OECD) comes out close to Europe, so it is not shown separately.</p>
  <p>Family-owned share: Family Enterprise USA (2021), 54% of US private-sector GDP; WIFO, Family Businesses in European Countries, 59.6% of private-sector value added; McKinsey (2014), about 60% of large private-sector companies in emerging economies. The EBITDA share and the multiples are our own assumptions.</p>
+ <p>Family groups shown alongside each market: fortunes are Forbes or Bloomberg estimates (2025–26), rounded; several of these families also hold listed stakes.</p>
  <p>These are rounded, illustrative estimates, not forecasts. Points on the map marked as private groups are illustrative.</p>
 </div>
 
@@ -522,7 +551,7 @@ function counters(el){for(const n of $$('[data-count]',el)){const v=+n.dataset.c
 const beats=slides;
 const fmPx=()=>P?clamp(W*.0235,8.5,11):Math.max(9.5,Math.min(W/100,1.78*H/100)*.78);
 function ctext(c,str,x,y,col,a,align,size,font){c.save();const s=size||fmPx();c.font=font||`500 ${s}px Plex`;try{c.letterSpacing=font?'0px':(.14*s).toFixed(1)+'px'}catch(e){}c.textAlign=align||'left';c.textBaseline='middle';c.shadowColor=document.body.dataset.tone==='night'?'rgba(15,35,28,.95)':'rgba(242,236,223,.95)';c.shadowBlur=9;c.fillStyle=rgba(col,a);c.fillText(str,x,y);c.restore()}
-const CITY={Lagos:[3.38,6.52],Abidjan:[-4.03,5.36],Accra:[-0.19,5.6],Dakar:[-17.47,14.72],Casablanca:[-7.59,33.57],Kigali:[30.06,-1.95],Dar:[39.28,-6.79],Lusaka:[28.32,-15.39],Harare:[31.05,-17.83],Maputo:[32.57,-25.97],PortLouis:[57.5,-20.16],Tana:[47.52,-18.88],Dubai:[55.27,25.2],Singapore:[103.82,1.35],Bangkok:[100.5,13.75],Cali:[-76.53,3.45],Caracas:[-66.9,10.48],Lima:[-77.04,-12.05],Kitwe:[28.21,-12.8],Medan:[98.67,3.59],Libreville:[9.45,.39],Bogota:[-74.07,4.71],Freetown:[-13.23,8.48],Tokyo:[139.69,35.69],SaoPaulo:[-46.63,-23.55],BuenosAires:[-58.38,-34.6],Santiago:[-70.67,-33.45],MexicoCity:[-99.13,19.43],Panama:[-79.52,8.98],Cairo:[31.24,30.04],Nairobi:[36.82,-1.29],Addis:[38.75,9.03],Johannesburg:[28.05,-26.2],Luanda:[13.23,-8.84],Kinshasa:[15.27,-4.32],Riyadh:[46.72,24.71],Karachi:[67.01,24.86],Mumbai:[72.88,19.08],Dhaka:[90.41,23.81],Colombo:[79.86,6.93],HCMC:[106.66,10.76],Jakarta:[106.85,-6.21],Manila:[120.98,14.6],KL:[101.69,3.14],HongKong:[114.17,22.32]};
+const CITY={Lagos:[3.38,6.52],Abidjan:[-4.03,5.36],Accra:[-0.19,5.6],Dakar:[-17.47,14.72],Casablanca:[-7.59,33.57],Kigali:[30.06,-1.95],Dar:[39.28,-6.79],Lusaka:[28.32,-15.39],Harare:[31.05,-17.83],Maputo:[32.57,-25.97],PortLouis:[57.5,-20.16],Tana:[47.52,-18.88],Dubai:[55.27,25.2],Singapore:[103.82,1.35],Bangkok:[100.5,13.75],Cali:[-76.53,3.45],Caracas:[-66.9,10.48],Lima:[-77.04,-12.05],Kitwe:[28.21,-12.8],Medan:[98.67,3.59],Libreville:[9.45,.39],Bogota:[-74.07,4.71],Freetown:[-13.23,8.48],Tokyo:[139.69,35.69],SaoPaulo:[-46.63,-23.55],BuenosAires:[-58.38,-34.6],Santiago:[-70.67,-33.45],MexicoCity:[-99.13,19.43],Panama:[-79.52,8.98],Cairo:[31.24,30.04],Nairobi:[36.82,-1.29],Addis:[38.75,9.03],Johannesburg:[28.05,-26.2],Luanda:[13.23,-8.84],Kinshasa:[15.27,-4.32],Riyadh:[46.72,24.71],Karachi:[67.01,24.86],Mumbai:[72.88,19.08],Dhaka:[90.41,23.81],Colombo:[79.86,6.93],HCMC:[106.66,10.76],Jakarta:[106.85,-6.21],Manila:[120.98,14.6],KL:[101.69,3.14],HongKong:[114.17,22.32],Djibouti:[43.15,11.59]};
 
 /* ---------- sphere sampling ---------- */
 const EQC=document.createElement('canvas');EQC.width=1440;EQC.height=720;let EQD=null;
@@ -578,7 +607,7 @@ L.search=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b);const lp=mapPts(Math.floo
 
 /* moments */
 let MOMT=[0,0,0,0];
-const MOM=[['Succession','A generation hands over.'],['Carve-outs','A group sells what no longer fits.'],['Restructuring','A balance sheet is rebuilt.'],['Acquisitions','A first deal, or a first abroad.']];
+const MOM=[['Succession','A generation hands over.'],['Carve-outs','A group sells what no longer fits.'],['Restructuring','A balance sheet is rebuilt.'],['Acquisitions','A first deal, or a new expansion abroad.']];
 function panel(i,o,j0,Pn,cx,cy,R,pal,sz){
  const X0=new Float32Array(Pn),Y0=new Float32Array(Pn),X1=new Float32Array(Pn),Y1=new Float32Array(Pn),FL=new Uint8Array(Pn);
  const put=(q,x,y,col,a)=>{X0[q]=x;Y0[q]=y;o.p[2*(j0+q)]=x;o.p[2*(j0+q)+1]=y;sc(o,j0+q,col,a);o.s[j0+q]=sz};
@@ -614,7 +643,7 @@ L.lever=e=>{const b=e.rect('v'),pal=e.pal,Lb=Math.min(b.w*.92,b.h*1.9),px=b.x+b.
  const fh=Lb*.15,fw=Lb*.075;for(let y=th+pitch*.5;y<th+fh;y+=pitch*.9){const hw=fw*(y-th)/fh;for(let x=-hw;x<=hw;x+=pitch*.9)add(px+x,py+y,pal.ink,.82,pitch*.6,0)}
  for(let x=-.32*Lb;x<=.32*Lb;x+=pitch*1.3)add(px+x,py+th+fh+pitch*1.2,pal.stone,.6,pitch*.5,0);
  const Rl=Lb*.115,nL=Math.floor(N*(P?.12:.13)),lx=-.3*Lb+Rl*1.04,ly=-th-Rl*1.04;for(let q=0;q<nL;q++){const r=Rl*Math.sqrt((q+.5)/nL),a=q*GA;add(lx+r*Math.cos(a),ly+r*Math.sin(a),pal.green,.95*(1-.45*r/Rl),pitch*.6,1)}
- const Rw=Lb*.042,nW=P?60:90,wx=.7*Lb-Rw*1.15,wy=-th-Rw*1.04,w0=pts.length;for(let q=0;q<nW;q++){const r=Rw*Math.sqrt((q+.5)/nW),a=q*GA;add(wx+r*Math.cos(a),wy+r*Math.sin(a),pal.ox,1,pitch*.62,2)}
+ const Rw=Lb*.048,wx=.7*Lb-Rw*1.2,wy=-th-Rw*1.12,w0=pts.length;{const nb={x:0,y:0,w:Rw*2.6,h:Rw*2.4},np=textPts('N',nb,P?150:240,{cap:.72});for(let q=0;q<np.n;q++)add(wx-nb.w/2+np.p[2*q],wy-nb.h/2+np.p[2*q+1],pal.ox,1,np.step*.9,2)}
  const n=pts.length,o=mk(n);o.delay=new Float32Array(n);for(let j=0;j<n;j++){const p=pts[j];o.p[2*j]=p[5]?px+p[0]:p[0];o.p[2*j+1]=p[5]?py+p[1]:p[1];sc(o,j,p[2],p[3]);o.s[j]=p[4];o.delay[j]=p[5]===2?.1:.1+rnd(j)*.5}
  const th0=-.15,th1=.105,ang=tt=>{const u=ss(1.1,3.3,tt);let a=lerp(th0,th1,u);if(tt>3.3)a+=.022*Math.sin((tt-3.3)*3.4)*Math.exp(-(tt-3.3)*1.1);return a};let ca=1,sa=0,drop=0;
  o.tick=tt=>{const a=ang(tt);ca=Math.cos(a);sa=Math.sin(a);drop=1-ss(.25,1.05,tt)};
@@ -624,7 +653,7 @@ L.lever=e=>{const b=e.rect('v'),pal=e.pal,Lb=Math.min(b.w*.92,b.h*1.9),px=b.x+b.
 
 /* globe */
 let GLAM=-80,GPHI=18,gcL=1,gsL=0,gcP=1,gsP=0;
-const ROUTES=[['Lima','Kitwe','Copper','Lima','Copperbelt'],['Medan','Libreville','Rubber','Medan','Libreville'],['Bogota','Lagos','Family groups','Bogotá','Lagos'],['Singapore','Freetown','Family capital','Singapore','Freetown'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo']];
+const ROUTES=[['Lima','Kitwe','Copper','Lima','Copperbelt'],['Medan','Libreville','Rubber','Medan','Libreville'],['Caracas','Lagos','Energy','Caracas','Lagos'],['Singapore','Djibouti','Ports & maritime','Singapore','Djibouti'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo']];
 const GT=[[-14,6],[-26,-12],[54,4],[12,4]];
 const V3=(lo,la)=>[Math.cos(la*D2R)*Math.cos(lo*D2R),Math.cos(la*D2R)*Math.sin(lo*D2R),Math.sin(la*D2R)];
 const ARCS=ROUTES.map(r=>{const A=V3(...CITY[r[0]]),B=V3(...CITY[r[1]]),om=Math.acos(clamp(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1)),M=60,pts=[];
@@ -653,14 +682,24 @@ L.globe=e=>{const b=e.rect('v'),pal=e.pal,k=e.arg,cx=b.x+b.w/2,cy=b.y+b.h/2,R=Ma
    if(act&&k<3&&grow>.6){const m=P_[30];if(m[3])ctext(c,ROUTES[ri][2].toUpperCase(),m[0],m[1]-14,pal.br,a*ss(.6,1,grow),'center')}})};
  o.glow=.55;o.dust=.08;o.amp=.12;o.keepFx=inG;return o};
 
-L.numbers=e=>{const pal=e.pal,strs=['$300M+','39','12','$60M+'],cc=[pal.green,pal.green,pal.green,pal.ox],rs=strs.map((s,i)=>e.rect('n'+i));
- let fs=1e9;strs.forEach((s,i)=>{fs=Math.min(fs,fitFs(s,rs[i].w*.97,rs[i].h*.76,.72))});
- const Tn=Math.floor(N*(P?.78:.84));let pp=strs.map((s,i)=>textPts(s,rs[i],Tn/4,{fs,step:3,base:.9}));const tot=pp.reduce((a,p)=>a+p.n,0),st=3*Math.sqrt(tot/Tn);pp=strs.map((s,i)=>textPts(s,rs[i],Tn,{fs,step:st,base:.9}));
- const n=pp.reduce((a,p)=>a+p.n,0),o=mk(n);o.delay=new Float32Array(n);let j=0;
+const WORDS=['Nigeria','Banking','Djibouti','Fertiliser','Guinea','Film & TV','Zambia','Clean energy','Tanzania','Agribusiness','Ghana','Côte d’Ivoire'];
+L.numbers=e=>{const pal=e.pal,strs=['$300M+','39','12','$60M+'],cc=[pal.green,pal.green,pal.green,pal.ox],rs=strs.map((s,i)=>e.rect('n'+i)),wr=e.rect('w');
+ let fs=1e9;strs.forEach((s,i)=>{fs=Math.min(fs,fitFs(s,rs[i].w*.97,rs[i].h*.78,.72))});
+ const Tn=Math.floor(N*(P?.46:.5));let pp=strs.map((s,i)=>textPts(s,rs[i],Tn/4,{fs,step:3,base:.9}));const tot=pp.reduce((a,p)=>a+p.n,0),st=3*Math.sqrt(tot/Tn);pp=strs.map((s,i)=>textPts(s,rs[i],Tn,{fs,step:st,base:.9}));
+ const nNum=pp.reduce((a,p)=>a+p.n,0),Wn=Math.floor(N*(P?.24:.28)),NW=WORDS.length;
+ const WP=WORDS.map((w,wi)=>{const t=textPts(w,{x:wr.x,y:wr.y+wr.h*.06,w:wr.w,h:wr.h*.88},Wn,{cap:1.3}),a=new Float32Array(2*Wn),idx=[...Array(Wn).keys()];
+  for(let i=Wn-1;i>0;i--){const k=Math.floor(rnd(wi*977+i*1.3)*(i+1));const tmp=idx[i];idx[i]=idx[k];idx[k]=tmp}
+  for(let m=0;m<Wn;m++){const src=t.n?Math.floor(idx[m]*t.n/Wn)%t.n:0;a[2*m]=t.n?t.p[2*src]:wr.x+wr.w/2;a[2*m+1]=t.n?t.p[2*src+1]:wr.y+wr.h/2}return{a,step:t.step||3}});
+ const wst=WP.reduce((a,w)=>a+w.step,0)/NW,DX=new Float32Array(Wn),DY=new Float32Array(Wn);for(let m=0;m<Wn;m++){const a=rnd(m*3.7+1)*TAU,r=.3+rnd(m*5.3)*.7;DX[m]=Math.cos(a)*r;DY[m]=Math.sin(a)*r}
+ const n=nNum+Wn,o=mk(n);o.delay=new Float32Array(n);let j=0;
  pp.forEach((p,i)=>{let x0=1e9,x1=-1e9;for(let q=0;q<p.n;q++){x0=Math.min(x0,p.p[2*q]);x1=Math.max(x1,p.p[2*q])}for(let q=0;q<p.n;q++,j++){o.p[2*j]=p.p[2*q];o.p[2*j+1]=p.p[2*q+1];sc(o,j,cc[i],1);o.s[j]=st*.95;o.delay[j]=.3+i*.28+(p.p[2*q]-x0)/(x1-x0+1)*.6+rnd(j)*.12}});
- o.dust=.12;o.amp=.18;return o};
+ for(let m=0;m<Wn;m++,j++){o.p[2*j]=WP[0].a[2*m];o.p[2*j+1]=WP[0].a[2*m+1];sc(o,j,pal.br,.92);o.s[j]=Math.max(1.4,wst*.82);o.delay[j]=1.6+rnd(m*1.9)*.8}
+ const PER=2.7,T0=3.2,amp=wr.h*.45;
+ o.dyn=(jj,tt,out)=>{if(jj<nNum){out[0]=o.p[2*jj];out[1]=o.p[2*jj+1];out[2]=1;return}const m=jj-nNum,tw=Math.max(0,tt-T0),c=Math.floor(tw/PER),f=tw/PER-c,A=WP[c%NW].a,B=WP[(c+1)%NW].a,u=ss(.5,1,f),bump=Math.sin(Math.PI*u);
+  out[0]=lerp(A[2*m],B[2*m],u)+DX[m]*bump*amp*1.6;out[1]=lerp(A[2*m+1],B[2*m+1],u)+DY[m]*bump*amp;out[2]=1-.55*bump};
+ o.dust=.1;o.amp=.18;return o};
 
-const CASES=[['A bank guarantee, used as a passport','One lending structure, carried across twelve markets.'],['A first for Nigeria','The country’s first local-currency private debt fund, set up with a Nigerian bank.'],['Nollywood','Financing for a film and television studio.'],['A lender, partnered','A bank partnership with a regional DFI-backed lender.'],['Exits and a recovery','Refinancings, exits and a recovery that returned capital to investors.']];
+const CASES=[['A bank guarantee, used as a passport','One lending structure, carried across twelve markets.'],['A first for Nigeria','The country’s first local-currency private debt fund, set up with a Nigerian bank.'],['Nollywood','Financing for a film and television studio.'],['Structured solutions','Structured solutions for financial institutions across six countries.'],['Exits and recovery','Refinancings, exits and liability management exercises that returned capital to investors.']];
 L.cases=e=>{const b=e.rect('v'),pal=e.pal,US=[.1,.3,.5,.7,.9],nc=[pal.green,pal.ox,pal.br,pal.slate,pal.green];const pts=[],labs=[];
  const A=P?[b.x+10,b.y+b.h*.02]:[b.x,b.y+b.h*.5],B=P?[b.x+10,b.y+b.h*.98]:[b.x+b.w,b.y+b.h*.5];const at=u=>[lerp(A[0],B[0],u),lerp(A[1],B[1],u)];
  const len=Math.hypot(B[0]-A[0],B[1]-A[1]),nl=Math.floor(len/4.2);for(let i=0;i<=nl;i++){const p=at(i/nl);pts.push([p[0],p[1],pal.ink,.55,1.5,i/nl*1.2])}
@@ -675,7 +714,7 @@ L.cases=e=>{const b=e.rect('v'),pal=e.pal,US=[.1,.3,.5,.7,.9],nc=[pal.green,pal.
   const u=(tt*.07)%1,p=at(u);c.fillStyle=rgba(pal.br,.6*a);c.beginPath();c.arc(p[0],p[1],2.6,0,TAU);c.fill()};
  o.labs=labs;o.dust=.1;o.amp=.15;return o};
 
-const PCITY=['Lima','Bogota','Cali','Caracas','SaoPaulo','BuenosAires','Santiago','MexicoCity','Panama','Lagos','Abidjan','Accra','Dakar','Freetown','Casablanca','Cairo','Nairobi','Addis','Kigali','Dar','Lusaka','Kitwe','Harare','Maputo','Johannesburg','Luanda','Libreville','Kinshasa','Tana','PortLouis','Dubai','Riyadh','Karachi','Mumbai','Dhaka','Colombo','Bangkok','HCMC','Jakarta','Medan','Manila','KL','Singapore','HongKong','Tokyo'];
+const PCITY=['Lima','Bogota','Cali','Caracas','SaoPaulo','BuenosAires','Santiago','MexicoCity','Panama','Lagos','Abidjan','Accra','Dakar','Freetown','Casablanca','Cairo','Nairobi','Addis','Kigali','Dar','Lusaka','Kitwe','Harare','Maputo','Johannesburg','Luanda','Libreville','Kinshasa','Tana','PortLouis','Dubai','Riyadh','Karachi','Mumbai','Dhaka','Colombo','Bangkok','HCMC','Jakarta','Medan','Manila','KL','Singapore','HongKong','Tokyo','Djibouti'];
 L.possible=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b),lp=mapPts(Math.floor(N*(P?.9:.5)),F,b),per=P?7:10,n=lp.n+PCITY.length*per,o=mk(n);
  for(let j=0;j<lp.n;j++){o.p[2*j]=lp.xy[2*j];o.p[2*j+1]=lp.xy[2*j+1];sc(o,j,pal.cream,.24);o.s[j]=P?1.3:1.6}
  const cp=PCITY.map(k=>F.f(...CITY[k]));cp.forEach((p,i)=>disc(o,lp.n+i*per,per,p[0],p[1],P?2.6:3.6,pal.cream,.95,P?1.6:2.1));
@@ -688,19 +727,55 @@ L.possible=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b),lp=mapPts(Math.floor(N*
  o.glow=.55;o.dust=.06;o.amp=.12;return o};
 
 const FEWD=[[.14,.34],[.36,.74],[.54,.28],[.76,.64],[.9,.26]],FEWP=[[.24,.14],[.74,.3],[.3,.52],[.74,.72],[.4,.9]];
-L.few=e=>{const b=e.rect('v'),pal=e.pal,k=e.arg,cs=(P?FEWP:FEWD).map(c=>[b.x+b.w*c[0],b.y+b.h*c[1]]),Rc=Math.min(b.w,b.h)*(P?.06:.065),nc=P?110:150,nr=P?50:70,nf=Math.floor(N*(P?.36:.4)),n=5*(nc+nr)+nf,o=mk(n);
- const KIND=new Uint8Array(n),CI=new Uint8Array(n),TH=new Float32Array(n),DN=new Float32Array(n),TL=cs.map((c,i)=>-.5+rnd(i*4.1)*1);
- for(let i=0;i<5;i++){const j0=i*(nc+nr);disc(o,j0,nc,cs[i][0],cs[i][1],Rc,i%2?pal.br:pal.cream,.98,P?1.8:2.2,true);for(let q=0;q<nc;q++)CI[j0+q]=i;for(let r=0;r<nr;r++){const j=j0+nc+r;KIND[j]=1;CI[j]=i;TH[j]=r/nr*TAU;sc(o,j,pal.br,.85);o.s[j]=P?1.4:1.7}}
- const f0=5*(nc+nr),LQ=[];for(let q=0;q<nf;q++){const j=f0+q;let x,y,d,s=q*1.618,tries=0;do{x=b.x+rnd(s+tries*7.3)*b.w;y=b.y+rnd(s*2.3+tries*3.1+.4)*b.h;d=1e9;let ci=0;for(let i=0;i<5;i++){const dd=Math.hypot(x-cs[i][0],y-cs[i][1]);if(dd<d){d=dd;ci=i}}CI[j]=ci;tries++}while(d<Rc*2.2&&tries<6);
-  o.p[2*j]=x;o.p[2*j+1]=y;KIND[j]=2;DN[j]=d;sc(o,j,pal.cream,1);o.s[j]=P?1.2:1.45;if(rnd(q*5.7+1)<(P?.07:.06))LQ.push(j)}
- if(e.prevGrp==='few')o.delay=new Float32Array(n);
- const sp=b.w*.2;
- o.dyn=(j,tt,out)=>{const kd=KIND[j];if(kd===0){const i=CI[j],s=1+.035*Math.sin(clock*1.1+i);out[0]=cs[i][0]+(o.p[2*j]-cs[i][0])*s;out[1]=cs[i][1]+(o.p[2*j+1]-cs[i][1])*s;out[2]=1;return}
-  if(kd===1){const i=CI[j],a=TH[j]+clock*.42*(i%2?1:-1),ex=Math.cos(a)*Rc*1.95,ey=Math.sin(a)*Rc*.6,t=TL[i];out[0]=cs[i][0]+ex*Math.cos(t)-ey*Math.sin(t);out[1]=cs[i][1]+ex*Math.sin(t)+ey*Math.cos(t);out[2]=Math.sin(a)<0?.35:1;return}
-  out[0]=o.p[2*j]+Math.sin(clock*.3+j)*1.2;out[1]=o.p[2*j+1]+Math.cos(clock*.27+j*1.3)*1.2;
-  if(k===0)out[2]=lerp(.34,.07,ss(.2,2.4,tt));else{const w=ss(0,1,(tt*sp-DN[j])/(b.w*.08));out[2]=.07+.36*w}};
- o.fx=(c,tt,a)=>{if(k!==1)return;c.lineWidth=.7;for(const j of LQ){const s=ss(0,1,(tt*sp-DN[j])/(b.w*.06));if(s<=0)continue;const i=CI[j],x=o.p[2*j],y=o.p[2*j+1],cx=cs[i][0],cy=cs[i][1],mx_=lerp(cx,x,s),my_=lerp(cy,y,s);c.strokeStyle=rgba(pal.br,.26*a*(1-.5*s));c.beginPath();c.moveTo(cx,cy);c.lineTo(mx_,my_);c.stroke()}};
- o.glow=.6;o.dust=.05;o.amp=.1;return o};
+const DIAG=['Family groups','Corporate development','Sovereigns'];
+L.few=e=>{const b=e.rect('v'),pal=e.pal,k=e.arg,inG=e.prevGrp==='few';
+ const ns=k===2?.62:1,Rc0=(P?.06:.065)*(k===2?1:1),nc=P?110:150,nr=P?50:70,nf=Math.floor(N*(P?.36:.4)),n=5*(nc+nr)+nf,o=mk(n);
+ const KIND=new Uint8Array(n),CI=new Uint8Array(n),TH=new Float32Array(n),DN=new Float32Array(n),SLOT=new Int32Array(n);
+ // reference rect for k0/k1 (t-left vis); k2 uses its own full rect for the sun
+ const rb=b,cs=(P?FEWP:FEWD).map(c=>[rb.x+rb.w*c[0],rb.y+rb.h*c[1]]),Rc=Math.min(rb.w,rb.h)*Rc0,TL=cs.map((c,i)=>-.5+rnd(i*4.1));
+ const C=[rb.x+rb.w*.5,rb.y+rb.h*(P?.47:.5)],Rd=Math.min(rb.w,rb.h)*(P?.33:.36),sx=P?1:1.18;
+ const NA=[-Math.PI/2,Math.PI/6,Math.PI*5/6],NODES=NA.map(a=>[C[0]+Math.cos(a)*Rd*sx,C[1]+Math.sin(a)*Rd]);
+ const TGT=[C,NODES[2],NODES[0],NODES[1],C],TR=[Rc*1.5,Rc,Rc,Rc,Rc*1.5];
+ const P0=new Float32Array(2*n),P1=new Float32Array(2*n);
+ for(let i=0;i<5;i++){const j0=i*(nc+nr),isC=i===0||i===4;
+  for(let q=0;q<nc;q++){const j=j0+q,r=Rc*Math.sqrt((q+.5)/nc),a=q*GA;P0[2*j]=cs[i][0]+r*Math.cos(a);P0[2*j+1]=cs[i][1]+r*Math.sin(a);
+   if(isC){const m=2*q+(i===4?1:0),r2=TR[i]*Math.sqrt((m+.5)/(2*nc)),a2=m*GA;P1[2*j]=C[0]+r2*Math.cos(a2);P1[2*j+1]=C[1]+r2*Math.sin(a2)}else{P1[2*j]=TGT[i][0]+r*Math.cos(a);P1[2*j+1]=TGT[i][1]+r*Math.sin(a)}
+   CI[j]=i;sc(o,j,i%2?pal.br:pal.cream,.98*(1-.5*r/Rc));o.s[j]=P?1.8:2.2}
+  for(let r=0;r<nr;r++){const j=j0+nc+r;KIND[j]=1;CI[j]=i;TH[j]=r/nr*TAU;sc(o,j,pal.br,.85);o.s[j]=P?1.4:1.7}}
+ const f0=5*(nc+nr),LQ=[];let ringN=0;
+ for(let q=0;q<nf;q++){const j=f0+q;let x,y,d,s_=q*1.618,tries=0;do{x=rb.x+rnd(s_+tries*7.3)*rb.w;y=rb.y+rnd(s_*2.3+tries*3.1+.4)*rb.h;d=1e9;let ci=0;for(let i=0;i<5;i++){const dd=Math.hypot(x-cs[i][0],y-cs[i][1]);if(dd<d){d=dd;ci=i}}CI[j]=ci;tries++}while(d<Rc*2.2&&tries<6);
+  P0[2*j]=x;P0[2*j+1]=y;KIND[j]=2;DN[j]=d;sc(o,j,pal.cream,1);o.s[j]=P?1.2:1.45;if(rnd(q*5.7+1)<(P?.07:.06))LQ.push(j);
+  if(q%5<2){SLOT[j]=ringN++;}else SLOT[j]=-1;P1[2*j]=x;P1[2*j+1]=y}
+ for(let q=0;q<nf;q++){const j=f0+q;if(SLOT[j]<0)continue;const a=SLOT[j]/ringN*TAU+rnd(j)*.02,rr=Rd*(1+(rnd(j*1.7)-.5)*.05);P1[2*j]=C[0]+Math.cos(a)*rr*sx;P1[2*j+1]=C[1]+Math.sin(a)*rr}
+ for(let j=0;j<n;j++){o.p[2*j]=(k===0?P0:P1)[2*j];o.p[2*j+1]=(k===0?P0:P1)[2*j+1]}
+ if(inG)o.delay=new Float32Array(n);
+ const sp=rb.w*.2,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ // k=2 sun: snapshot current particle positions, spiral into a sun at the centre of the full frame
+ let S0=null,SUN=null,SC=null,RS=0;
+ if(k===2){S0=new Float32Array(2*n);for(let j=0;j<n;j++){const i=PERM[j];S0[2*j]=X[2*i];S0[2*j+1]=X[2*i+1]}
+  SC=[b.x+b.w/2,b.y+b.h*.5];RS=Math.min(b.w*.4,b.h*.44);SUN=new Float32Array(2*n);const ord=[...Array(n).keys()].sort((p,q)=>rnd(p*1.1)-rnd(q*1.1));
+  for(let m=0;m<n;m++){const j=ord[m],r=RS*Math.sqrt((m+.5)/n),a=m*GA;SUN[2*j]=SC[0]+r*Math.cos(a);SUN[2*j+1]=SC[1]+r*Math.sin(a);const fr=r/RS;
+   sc(o,j,fr<.5?pal.cream:fr<.82?pal.br:pal.ox,fr<.5?1:fr<.82?1:.8);o.s[j]=(P?2.1:2.6)*(1.2-.4*fr)}}
+ o.dyn=(j,tt,out)=>{const kd=KIND[j],i=CI[j];
+  if(k===2){const u=ease(clamp((tt-.15)/2.9,0,1)),sx0=S0[2*j]-SC[0],sy0=S0[2*j+1]-SC[1],tx=SUN[2*j]-SC[0],ty=SUN[2*j+1]-SC[1],r0=Math.hypot(sx0,sy0),a0=Math.atan2(sy0,sx0),r1=Math.hypot(tx,ty),a1=Math.atan2(ty,tx);
+   let da=a1-a0;while(da<0)da+=TAU;const a=a0+(da+TAU*1.5)*u,rj=lerp(r0,r1,u)*(1+(u>=1?.018*Math.sin(clock*2.2+j*1.7):0));out[0]=SC[0]+Math.cos(a)*rj;out[1]=SC[1]+Math.sin(a)*rj;out[2]=u>=1?.82+.18*Math.sin(clock*1.7+j*.9):1;return}
+  const u=k===1?ease(clamp((tt-.1)/2.6,0,1)):0,cx=lerp(cs[i][0],(TGT[i]||C)[0],u),cy=lerp(cs[i][1],(TGT[i]||C)[1],u);
+  if(kd===0){const s=1+.035*Math.sin(clock*1.1+i);const px=lerp(P0[2*j],P1[2*j],u),py=lerp(P0[2*j+1],P1[2*j+1],u);out[0]=cx+(px-cx)*s;out[1]=cy+(py-cy)*s;out[2]=1;return}
+  if(kd===1){const big=(i===0||i===4)?lerp(1,1.6,u):1,a=TH[j]+clock*.42*(i%2?1:-1),ex=Math.cos(a)*Rc*1.95*big,ey=Math.sin(a)*Rc*.6*big,t=TL[i]*(1-u)+(i===0?.25:i===4?-.25:TL[i])*u;out[0]=cx+ex*Math.cos(t)-ey*Math.sin(t);out[1]=cy+ex*Math.sin(t)+ey*Math.cos(t);out[2]=Math.sin(a)<0?.35:1;return}
+  const px=lerp(P0[2*j],P1[2*j],u),py=lerp(P0[2*j+1],P1[2*j+1],u);out[0]=px+Math.sin(clock*.3+j)*1.2;out[1]=py+Math.cos(clock*.27+j*1.3)*1.2;
+  if(k===0)out[2]=lerp(.34,.07,ss(.2,2.4,tt));else out[2]=SLOT[j]>=0?.07+.3*u:.06};
+ o.fx=(c,tt,a)=>{
+  if(k===1){const g=ss(2.2,3.6,tt)*a;if(g>0){c.lineWidth=1;c.strokeStyle=rgba(pal.br,.35*g);for(const nd of NODES){c.beginPath();c.moveTo(C[0],C[1]);c.lineTo(nd[0],nd[1]);c.stroke()}
+    c.strokeStyle=rgba(pal.cream,.1*g);c.beginPath();c.moveTo(NODES[0][0],NODES[0][1]);c.lineTo(NODES[1][0],NODES[1][1]);c.lineTo(NODES[2][0],NODES[2][1]);c.closePath();c.stroke();
+    NODES.forEach((nd,ni)=>{for(let w=0;w<2;w++){let f=((tt*.32+ni*.33+w*.5)%1);if(w)f=1-f;const x=lerp(C[0],nd[0],f),y=lerp(C[1],nd[1],f);c.fillStyle=rgba(pal.cream,.85*g*Math.sin(Math.PI*f));c.beginPath();c.arc(x,y,2.2,0,TAU);c.fill()}})}}
+  if(k===0)return;
+  if(k===2){const u=ss(2.2,3.6,tt)*a;if(u<=0)return;const R=RS*1.9,g=c.createRadialGradient(SC[0],SC[1],RS*.3,SC[0],SC[1],R);g.addColorStop(0,rgba(pal.br,.32*u));g.addColorStop(.5,rgba(pal.br,.1*u));g.addColorStop(1,rgba(pal.br,0));c.fillStyle=g;c.beginPath();c.arc(SC[0],SC[1],R,0,TAU);c.fill();
+   c.lineWidth=1;for(let r=0;r<24;r++){const an=r/24*TAU+clock*.05,l0=RS*1.08,l1=RS*(1.3+.25*Math.sin(clock*.8+r*1.7));c.strokeStyle=rgba(pal.br,.13*u);c.beginPath();c.moveTo(SC[0]+Math.cos(an)*l0,SC[1]+Math.sin(an)*l0);c.lineTo(SC[0]+Math.cos(an)*l1,SC[1]+Math.sin(an)*l1);c.stroke()}
+   const pr=ss(2.9,4.6,tt);if(pr>0&&pr<1){c.strokeStyle=rgba(pal.cream,.4*(1-pr)*a);c.lineWidth=1.5;c.beginPath();c.arc(SC[0],SC[1],RS*(1+pr*1.4),0,TAU);c.stroke()}}};
+ if(k===1){const lab=[];lab.push({x:C[0],y:C[1]+TR[0]+Rc*.55,an:'tc',c:'wp c',h:'<b>Namulis</b>',d:2.6});
+  [[0,'bc',-1],[1,'tc',1],[2,'tc',1]].forEach(([ni,an,dir])=>{const nd=NODES[ni];lab.push({x:nd[0],y:nd[1]+dir*(Rc*1.35),an,c:'wp c',h:`<b>${DIAG[ni]}</b>`,d:2.8+ni*.25})});
+  lab.push({x:C[0],y:Math.min(rb.y+rb.h,C[1]+Rd+Rc*2.2),an:'tc',c:'m c',h:'Forward-deployed',d:3.6});o.labs=lab}
+ o.glow=k===2?.85:.6;o.dust=k===2?.02:.05;o.amp=.1;o.keepFx=false;return o};
 
 L.close=e=>{const b=e.rect('wm'),pal=e.pal,bb={x:b.x+b.w*.06,y:b.y+b.h*(P?.36:.2),w:b.w*.88,h:b.h*(P?.22:.5)};const st=textPts('NAMULIS',bb,Math.floor(N*(P?.55:.62)),{cap:.72});const o=mk(st.n);o.p.set(st.p);
  for(let j=0;j<st.n;j++){sc(o,j,rnd(j*3.1)<.07?pal.br:pal.cream,.95);o.s[j]=st.step*.8}

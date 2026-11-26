@@ -44,6 +44,9 @@
   p + p { margin-top: 0.85em; }
   a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--rule); }
   a:hover, a:focus-visible { border-bottom-color: var(--green); outline: none; }
+  .enter-row { margin-top: 2em; }
+  .enter { display: inline-block; padding: 0.8em 2.2em; border: 1px solid var(--green); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); transition: background .3s, color .3s; }
+  .enter:hover, .enter:focus-visible { background: var(--green); color: var(--cream); border-bottom-color: var(--green); }
   .signin { position: absolute; top: 28px; right: 32px; z-index: 2; font-size: 13px; letter-spacing: 0.06em; color: #8A8273; text-decoration: none; border-bottom: 1px solid transparent; }
   .signin:hover { color: var(--green); border-bottom-color: var(--rule); }
   @media (max-width: 520px) {
@@ -64,6 +67,7 @@
     <p>Rooted in Africa, we follow our clients across markets.</p>
     <p>We take on few situations, and stay with them.</p>
     <p><a href="mailto:enquiries@namulisholding.com">enquiries@namulisholding.com</a></p>
+    <p class="enter-row"><a class="enter" href="/story/">Enter</a></p>
   </div>
 
   <canvas id="field" aria-hidden="true"></canvas>

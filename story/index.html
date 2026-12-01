@@ -342,6 +342,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
    <li><button data-go="12"><span class="n">03</span><span class="t">Get in touch</span><span class="c">1 slide</span><span class="d">enquiries@namulisholding.com</span></button></li>
   </ol>
   <p class="mono hint rv" style="--d:6">Or click anywhere to start from the beginning</p>
+  <p class="mono rv" style="--d:7;margin-top:1.2em"><a class="ln" href="/story/slides/" style="color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;letter-spacing:.17em;text-transform:uppercase">Static mode &nbsp;·&nbsp; slides</a></p>
  </div></div>
 </section>
 
@@ -807,6 +808,7 @@ L.possible=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b),lp=mapPts(Math.floor(N*
  const id=k=>PCITY.indexOf(k),arcs=[],seen=new Set();
  ROUTES.forEach((r,i)=>{const a=id(r[0]),c=id(r[1]==='Kitwe'?'Kitwe':r[1]);seen.add(a+'-'+c);seen.add(c+'-'+a);arcs.push({a,c,lift:.24,ta:.7+i*.22,main:1})});
  let s=1;while(arcs.length<70&&s<4000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;const dl=Math.abs(CITY[PCITY[a]][0]-CITY[PCITY[c]][0]);if(dl>150||Math.hypot(cp[a][0]-cp[c][0],cp[a][1]-cp[c][1])<b.w*.05)continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0016+m*.03,main:0})}
+ while(arcs.length<70&&s<12000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0016+m*.03,main:0})}
  arcs.forEach(r=>r.q=qb(cp[r.a],cp[r.c],r.lift));
  o.fx=(c,tt,a)=>{let cnt=0;arcs.forEach((r,i)=>{const p=ss(r.ta,r.ta+1.2,tt);if(p<=0)return;cnt++;strokeQ(c,r.q,0,p,rgba(r.main?pal.br:pal.cream,(r.main?.55:.2)*a),r.main?1.4:.8);if(p>=1&&(r.main||i%7===0)){const u=(tt*.13+i*.29)%1;comet(c,r.q,u,r.main?pal.br:pal.cream,(r.main?.75:.35)*a,r.main?2.2:1.5)}});
   const fsz=P?28:Math.min(64,Math.max(32,W*.03)),x=b.x+b.w,y=b.y+b.h-fsz*.2;ctext(c,String(cnt).padStart(2,'0'),x,y-fsz*.5,pal.cream,.9*a,'right',fsz,`400 ${fsz}px Bask`);ctext(c,'ROUTES',x,y+fsz*.32,pal.br,.8*a,'right')};

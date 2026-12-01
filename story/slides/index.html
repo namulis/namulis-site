@@ -66,7 +66,7 @@ footer{position:absolute;left:6cqw;right:6cqw;bottom:2.6cqw;display:flex;justify
 .pdf div{display:flex;border-bottom:1px solid rgba(239,231,212,.5)}
 .pdf input{flex:1;background:none;border:0;color:inherit;font:inherit;font-size:1.3cqw;padding:.8cqw 0;outline:none}
 .pdf input::placeholder{color:inherit;opacity:.45}
-.pdf button{background:none;border:0;color:var(--acc);font:500 .8cqw/1 Plex,ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.pdf .btns{display:flex;gap:1.2cqw;margin-top:1.2cqw}.pdf button{border:1px solid currentColor!important;padding:.8cqw 1.4cqw!important;background:none;border:0;color:var(--acc);font:500 .8cqw/1 Plex,ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .pdf .ok{font-size:1.3cqw;padding:.8cqw 0}
 .back{margin-top:2.4cqw;font:500 .8cqw/1 Plex,ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
 .back a{text-decoration:none;opacity:.7}
@@ -85,7 +85,7 @@ footer{position:absolute;left:6cqw;right:6cqw;bottom:2.6cqw;display:flex;justify
  .tyh .sel{font-size:10.5px}.tyh i{font-size:13px}
  .tiles{grid-template-columns:1fr;gap:16px}.tl .th{font-size:14px}.tl .th span:last-child{font-size:11px}.tl li{grid-template-columns:62px 1fr;font-size:12.5px}
  .rb{columns:1;font-size:10.5px}.box.rt h2{font-size:30px}.box.rt .why{font-size:36px}.rb li{padding:8px 0}
- .pdf{max-width:none}.pdf label,.pdf button,.back{font-size:10.5px}.pdf input,.pdf .ok{font-size:17px}
+ .pdf{max-width:none}.pdf .btns{gap:10px;margin-top:12px;flex-wrap:wrap}.pdf button{padding:10px 14px!important}.pdf label,.pdf button,.back{font-size:10.5px}.pdf input,.pdf .ok{font-size:17px}
  .top{padding:12px 14px;font-size:10px}.top span a{margin-left:14px}
 }
 @page{size:1600px 900px;margin:0}
@@ -149,11 +149,11 @@ footer{position:absolute;left:6cqw;right:6cqw;bottom:2.6cqw;display:flex;justify
 <p class="kick" style="margin-top:2.2em">Routes we are charting</p><ul class="rb"><li><span>VENEZUELA → NIGERIA</span><i>ENERGY</i></li><li><span>PERU → ZAMBIA</span><i>COPPER</i></li><li><span>BRAZIL → ANGOLA</span><i>AGRIBUSINESS</i></li><li><span>MOROCCO → SENEGAL</span><i>LOGISTICS</i></li><li><span>UAE → KENYA</span><i>GULF CAPITAL</i></li><li><span>INDONESIA → GABON</span><i>RUBBER</i></li><li><span>SINGAPORE → DJIBOUTI</span><i>MARITIME</i></li><li><span>JAPAN → CÔTE D’IVOIRE</span><i>TRADING</i></li></ul></div><footer><span>Namulis</span><span>11 / 12</span></footer></section>
 <section class="slide night" id="s12"><div class="box full"><p class="kick">03 &nbsp;·&nbsp; Get in touch</p><h2 class="big">For the situations that never reach a data room.</h2>
 <p class="lede"><a href="mailto:enquiries@namulisholding.com">enquiries@namulisholding.com</a> &nbsp;·&nbsp; namulisholding.com</p>
-<form class="pdf" id="pdf"><label>Have this deck sent to you as a PDF</label><div><input type="email" required placeholder="Your email"><button>Send me the PDF</button></div></form>
+<form class="pdf" id="pdf"><label>Stay in touch</label><div><input type="email" required placeholder="Your email"></div><p class="btns"><button type="submit" data-mode="updates">Keep me posted</button><button type="submit" data-mode="pdf">Send me the PDF</button></p></form>
 <p class="back"><a href="/story/">Interactive version →</a></p></div><footer><span>Namulis</span><span>12 / 12</span></footer></section>
 <script>(()=>{const sl=[...document.querySelectorAll('.slide')];const cur=()=>{let b=0,d=1e9;sl.forEach((s,i)=>{const r=s.getBoundingClientRect(),c=Math.abs(r.top+r.height/2-innerHeight/2);if(c<d){d=c;b=i}});return b};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;let n=null;if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key))n=cur()+1;if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key))n=cur()-1;if(e.key==='Home')n=0;if(e.key==='End')n=sl.length-1;if(n===null)return;e.preventDefault();n=Math.max(0,Math.min(sl.length-1,n));sl[n].scrollIntoView({behavior:'smooth',block:'center'})});
-const f=document.getElementById('pdf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value;
-fetch('https://script.google.com/macros/s/AKfycbwpGPcW2e_KBFjo4e-iCt_GDFcTU9KpBh_33tXqXRbsTMPXD7ONJ8j85kHeB645Il-y/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,source:'slides'})}).catch(()=>{});
-f.innerHTML='<p class="ok">Thank you. Thank you. The PDF is on its way to '+v.replace(/[<>&]/g,'')+'.</p>'})})();
+const f=document.getElementById('pdf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const m=(e.submitter&&e.submitter.dataset.mode)||'updates';const v=f.querySelector('input').value;
+fetch('https://script.google.com/macros/s/AKfycbwpGPcW2e_KBFjo4e-iCt_GDFcTU9KpBh_33tXqXRbsTMPXD7ONJ8j85kHeB645Il-y/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,mode:m,source:'slides'})}).catch(()=>{});
+f.innerHTML='<p class="ok">'+(m==='pdf'?'Thank you. The PDF is on its way to your inbox.':'Thank you. You are on the list.')+'</p>'})})();
 </script></body></html>

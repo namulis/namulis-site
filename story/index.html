@@ -315,6 +315,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 .rtw{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .rtw .sf.rt{margin-top:.5em}
 @media (max-aspect-ratio:1/1){.rtw{top:auto;bottom:0}.rtw .sfr:nth-child(n+3){display:none}}
+.sub .btns{margin-top:12px}.sub .btns button{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 </style>
 </head>
 <body data-tone="night" class="intro">
@@ -446,7 +447,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
  <div class="frame t-center"><div class="vis" data-k="wm"></div><div class="txt">
   <p class="lede it rv halo" style="--d:6;margin-top:0">For the situations that never reach a data room.</p>
   <p class="mono rv" style="--d:9;margin-top:1.4em"><span class="mail">enquiries@namulisholding.com</span> &nbsp;·&nbsp; namulisholding.com</p>
-  <form class="sub rv" style="--d:11" id="subf" onsubmit="event.preventDefault();const v=this.querySelector('input').value;fetch('https://formsubmit.co/ajax/enquiries@namulisholding.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,_subject:'Namulis list: new sign-up',_template:'table',_captcha:'false'})}).catch(()=>{});this.innerHTML='<span>Thank you. We will be in touch.</span>'"><label for="subm">Want to hear more?</label><span class="row"><input id="subm" type="email" placeholder="Email address" required><button type="submit">Receive</button></span></form>
+  <form class="sub rv" style="--d:11" id="subf" onsubmit="event.preventDefault();const m=(event.submitter&amp;&amp;event.submitter.dataset.mode)||'updates';const v=this.querySelector('input').value;fetch('https://script.google.com/macros/s/AKfycbwpGPcW2e_KBFjo4e-iCt_GDFcTU9KpBh_33tXqXRbsTMPXD7ONJ8j85kHeB645Il-y/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({email:v,mode:m,source:'story'})}).catch(()=>{});this.innerHTML='&lt;span class=&quot;ok&quot;&gt;'+(m==='pdf'?'Thank you. The PDF is on its way to your inbox.':'Thank you. You are on the list.')+'&lt;/span&gt;'"><label for="subm">Stay in touch</label><span class="row"><input id="subm" type="email" placeholder="Email address" required></span><span class="row btns"><button type="submit" data-mode="updates">Keep me posted</button><button type="submit" data-mode="pdf">Send me the PDF</button></span></form>
   <p class="rv" style="--d:12"><button class="ln" id="home" hidden>Return to the homepage</button><button class="ln" id="replay">Replay</button><button class="ln" id="tocc" data-go="1" style="margin-left:2.6em;opacity:.7">Contents</button></p>
  </div></div>
 </section>

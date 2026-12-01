@@ -312,6 +312,9 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 }
 @media (hover:none),(max-width:820px){.nums{grid-template-rows:68px 68px auto;align-content:start;gap:18px 5%}.cell .cap{margin-top:.25em}.beat[data-layout=numbers] .src{display:none}}
 .trk .tyh .sel{color:#1E3A2F;font-weight:600;opacity:1}
+.rtw{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.rtw .sf.rt{margin-top:.5em}
+@media (max-aspect-ratio:1/1){.rtw{top:auto;bottom:0}.rtw .sfr:nth-child(n+3){display:none}}
 </style>
 </head>
 <body data-tone="night" class="intro">
@@ -430,7 +433,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 </section>
 
 <section class="beat" data-layout="possible" data-tone="night" data-ch="1" data-chord="5" data-swell>
- <div class="frame t-bot"><div class="vis" data-k="v"></div><div class="txt">
+ <div class="frame t-bot"><div class="vis" data-k="v"></div><div class="rtw"><p class="cap rv" style="--d:3">Routes we are charting</p><div class="sf rt" id="rtboard"></div></div><div class="txt">
   <p class="kick rv">02 &nbsp;·&nbsp; Who we are and what we do</p>
   <h2 class="h1 split halo">The next great routes run South to South. Most have yet to be built.</h2>
   <p class="h0 it rv halo" style="--d:8;margin-top:.25em">Why not?</p>
@@ -962,8 +965,9 @@ $('#fs').onclick=e=>{e.stopPropagation();fs()};
 (()=>{const host=$('#rtboard');if(!host)return;const beat=host.closest('.beat'),W_=[22,12],ROWS=4,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rows=[];
  for(let r=0;r<ROWS;r++){const row=document.createElement('div');row.className='sfr'+(r===0?' cur':'');row.style.setProperty('--i',r);const cols=W_.map((w,ci)=>{const c=document.createElement('span');c.className='sfc'+(ci===1?' c':'');const cells=[];for(let q=0;q<w;q++){const i=document.createElement('i');i.textContent=' ';c.appendChild(i);cells.push(i)}row.appendChild(c);return cells});host.appendChild(row);rows.push({cols,target:null,from:0})}
  const pad=(t,w)=>{t=t.slice(0,w);return t+' '.repeat(w-t.length)};let lastM=-2;
- setInterval(()=>{if(!beat.classList.contains('on')){lastM=-2;return}const now=performance.now()/1000;
-  if(GACT.m!==lastM){const first=lastM===-2;lastM=GACT.m;rows.forEach((rw,r)=>{const ri=(GACT.ri+r)%ROUTES.length;rw.target=[ROUTES[ri][5],ROUTES[ri][6]];rw.from=now+(first?1.0:0)+r*.12})}
+ let tOn=0;setInterval(()=>{if(!beat.classList.contains('on')){lastM=-2;tOn=0;return}const now=performance.now()/1000;
+  if(!tOn)tOn=now;const M=Math.max(0,Math.floor((now-tOn-.4)/3.4)),RI=M%ROUTES.length;
+  if(M!==lastM){const first=lastM===-2;lastM=M;rows.forEach((rw,r)=>{const ri=(RI+r)%ROUTES.length;rw.target=[ROUTES[ri][5],ROUTES[ri][6]];rw.from=now+(first?1.0:0)+r*.12})}
   rows.forEach(rw=>{if(!rw.target||now<rw.from)return;rw.cols.forEach((cells,ci)=>{const txt=pad(rw.target[ci],W_[ci]);cells.forEach((cell,q)=>{const settle=rw.from+.25+q*.025+ci*.1;let ch=now>=settle?txt[q]:CH[(Math.random()*CH.length)|0];if(ch===' ')ch=' ';if(cell.textContent!==ch)cell.textContent=ch})})})},50)})();
 
 /* ---------- boot ---------- */

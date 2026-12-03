@@ -314,7 +314,7 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 .trk .tyh .sel{color:#1E3A2F;font-weight:600;opacity:1}
 .rtw{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 .rtw .sf.rt{margin-top:.5em}
-@media (max-aspect-ratio:1/1){.rtw{top:auto;bottom:0}.rtw .sfr:nth-child(n+3){display:none}}
+@media (max-aspect-ratio:1/1){.rtw{top:auto;bottom:4.2em}.rtw .sfr:nth-child(n+3){display:none}.rtw .sf{font-size:9px}.rtw .sfc{gap:1px}.rtw .sfr{gap:.5em}}
 .sub .btns{margin-top:12px}.sub .btns button{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 </style>
 </head>
@@ -732,7 +732,7 @@ L.lever=e=>{const b=e.rect('v'),pal=e.pal,Lb=Math.min(b.w*.92,b.h*1.9),px=b.x+b.
 
 /* globe */
 let GLAM=-80,GPHI=18,gcL=1,gsL=0,gcP=1,gsP=0;
-const ROUTES=[['Caracas','Lagos','Energy','Caracas','Lagos','VENEZUELA → NIGERIA','ENERGY'],['Lima','Kitwe','Copper','Lima','Copperbelt','PERU → ZAMBIA','COPPER'],['SaoPaulo','Luanda','Agribusiness','São Paulo','Luanda','BRAZIL → ANGOLA','AGRIBUSINESS'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar','MOROCCO → SENEGAL','LOGISTICS'],['Dubai','Nairobi','Gulf capital','Dubai','Nairobi','UAE → KENYA','GULF CAPITAL'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo','MAURITIUS → MADAGASCAR','INDIAN OCEAN'],['Medan','Libreville','Rubber','Medan','Libreville','INDONESIA → GABON','RUBBER'],['Bangkok','Dar','Agri-food','Bangkok','Dar es Salaam','THAILAND → TANZANIA','AGRI-FOOD'],['Singapore','Djibouti','Ports & maritime','Singapore','Djibouti','SINGAPORE → DJIBOUTI','MARITIME'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan','JAPAN → CÔTE D’IVOIRE','TRADING']];
+const ROUTES=[['Lagos','Accra','Banking','Lagos','Accra','NIGERIA → GHANA','BANKING'],['Nairobi','Addis','Telecoms','Nairobi','Addis Ababa','KENYA → ETHIOPIA','TELECOMS'],['Casablanca','Abidjan','Banking','Casablanca','Abidjan','MOROCCO → CÔTE D’IVOIRE','BANKING'],['Cairo','Nairobi','Infrastructure','Cairo','Nairobi','EGYPT → KENYA','INFRASTRUCTURE'],['Johannesburg','Maputo','Energy','Johannesburg','Maputo','SOUTH AFRICA → MOZAMBIQUE','ENERGY'],['Caracas','Lagos','Energy','Caracas','Lagos','VENEZUELA → NIGERIA','ENERGY'],['Lima','Kitwe','Copper','Lima','Copperbelt','PERU → ZAMBIA','COPPER'],['SaoPaulo','Luanda','Agribusiness','São Paulo','Luanda','BRAZIL → ANGOLA','AGRIBUSINESS'],['Casablanca','Dakar','Trade & logistics','Casablanca','Dakar','MOROCCO → SENEGAL','LOGISTICS'],['Dubai','Nairobi','Gulf capital','Dubai','Nairobi','UAE → KENYA','GULF CAPITAL'],['PortLouis','Tana','Indian Ocean','Port Louis','Antananarivo','MAURITIUS → MADAGASCAR','INDIAN OCEAN'],['Medan','Libreville','Rubber','Medan','Libreville','INDONESIA → GABON','RUBBER'],['Bangkok','Dar','Agri-food','Bangkok','Dar es Salaam','THAILAND → TANZANIA','AGRI-FOOD'],['Singapore','Djibouti','Ports & maritime','Singapore','Djibouti','SINGAPORE → DJIBOUTI','MARITIME'],['Tokyo','Abidjan','Trading houses','Tokyo','Abidjan','JAPAN → CÔTE D’IVOIRE','TRADING']];
 for(let i=ROUTES.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[ROUTES[i],ROUTES[k]]=[ROUTES[k],ROUTES[i]]}
 let GACT={m:-1,ri:0};
 
@@ -809,11 +809,12 @@ L.possible=e=>{const b=e.rect('v'),pal=e.pal,F=mapFit(b),lp=mapPts(Math.floor(N*
  const cp=PCITY.map(k=>F.f(...CITY[k]));cp.forEach((p,i)=>disc(o,lp.n+i*per,per,p[0],p[1],P?2.6:3.6,pal.cream,.95,P?1.6:2.1));
  const id=k=>PCITY.indexOf(k),arcs=[],seen=new Set();
  ROUTES.forEach((r,i)=>{const a=id(r[0]),c=id(r[1]==='Kitwe'?'Kitwe':r[1]);seen.add(a+'-'+c);seen.add(c+'-'+a);arcs.push({a,c,lift:.24,ta:.7+i*.22,main:1})});
- let s=1;while(arcs.length<70&&s<4000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;const dl=Math.abs(CITY[PCITY[a]][0]-CITY[PCITY[c]][0]);if(dl>150||Math.hypot(cp[a][0]-cp[c][0],cp[a][1]-cp[c][1])<b.w*.05)continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0016+m*.03,main:0})}
- while(arcs.length<70&&s<12000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0016+m*.03,main:0})}
+ const AF=['Lagos','Abidjan','Accra','Dakar','Freetown','Casablanca','Cairo','Nairobi','Addis','Kigali','Dar','Lusaka','Harare','Maputo','Johannesburg','Luanda','Libreville','Kinshasa','Tana','Djibouti'].map(id);let s=1,na=0;while(na<30&&s<3000){const a=AF[Math.floor(rnd(s*3.17)*AF.length)],c=AF[Math.floor(rnd(s*1.93+.3)*AF.length)];s++;if(a===c||seen.has(a+'-'+c))continue;if(Math.hypot(cp[a][0]-cp[c][0],cp[a][1]-cp[c][1])<b.w*.025)continue;seen.add(a+'-'+c);seen.add(c+'-'+a);na++;const m=arcs.length-7;arcs.push({a,c,lift:.18+rnd(s)*.14,ta:2.6+m*m*.0008+m*.03,main:0})}
+ s=1;while(arcs.length<100&&s<4000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;const dl=Math.abs(CITY[PCITY[a]][0]-CITY[PCITY[c]][0]);if(dl>150||Math.hypot(cp[a][0]-cp[c][0],cp[a][1]-cp[c][1])<b.w*.05)continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0008+m*.03,main:0})}
+ while(arcs.length<100&&s<12000){const a=Math.floor(rnd(s*1.31)*PCITY.length),c=Math.floor(rnd(s*2.77+.5)*PCITY.length);s++;if(a===c||seen.has(a+'-'+c))continue;seen.add(a+'-'+c);seen.add(c+'-'+a);const m=arcs.length-7;arcs.push({a,c,lift:.14+rnd(s)*.16,ta:2.6+m*m*.0008+m*.03,main:0})}
  arcs.forEach(r=>r.q=qb(cp[r.a],cp[r.c],r.lift));
  o.fx=(c,tt,a)=>{let cnt=0;arcs.forEach((r,i)=>{const p=ss(r.ta,r.ta+1.2,tt);if(p<=0)return;cnt++;strokeQ(c,r.q,0,p,rgba(r.main?pal.br:pal.cream,(r.main?.55:.2)*a),r.main?1.4:.8);if(p>=1&&(r.main||i%7===0)){const u=(tt*.13+i*.29)%1;comet(c,r.q,u,r.main?pal.br:pal.cream,(r.main?.75:.35)*a,r.main?2.2:1.5)}});
-  const fsz=P?28:Math.min(64,Math.max(32,W*.03)),x=b.x+b.w,y=b.y+b.h-fsz*.2;ctext(c,String(cnt).padStart(2,'0'),x,y-fsz*.5,pal.cream,.9*a,'right',fsz,`400 ${fsz}px Bask`);ctext(c,'ROUTES',x,y+fsz*.32,pal.br,.8*a,'right')};
+  const fsz=P?28:Math.min(64,Math.max(32,W*.03)),x=b.x+b.w,y=b.y+b.h-fsz*.2;ctext(c,String(cnt).padStart(2,'0')+(cnt>=arcs.length?'+':''),x,y-fsz*.5,pal.cream,.9*a,'right',fsz,`400 ${fsz}px Bask`);ctext(c,'ROUTES',x,y+fsz*.32,pal.br,.8*a,'right')};
  o.glow=.55;o.dust=.06;o.amp=.12;return o};
 
 const FEWD=[[.15,.3],[.36,.78],[.55,.2],[.79,.68],[.9,.27]],FEWP=[[.2,.13],[.78,.25],[.22,.56],[.8,.64],[.44,.9]];
@@ -966,7 +967,7 @@ $('#fs').onclick=e=>{e.stopPropagation();fs()};
   rows.forEach(rw=>{if(!rw.target||now<rw.from)return;rw.cols.forEach((cells,ci)=>{const txt=pad(rw.target[ci],W_[ci]);cells.forEach((cell,q)=>{const settle=rw.from+.3+q*.035+ci*.1;let ch=now>=settle?txt[q]:CH[(Math.random()*CH.length)|0];if(ch===' ')ch=' ';if(cell.textContent!==ch)cell.textContent=ch})})})},50)})();
 
 /* ---------- route board ---------- */
-(()=>{const host=$('#rtboard');if(!host)return;const beat=host.closest('.beat'),W_=[22,12],ROWS=4,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rows=[];
+(()=>{const host=$('#rtboard');if(!host)return;const beat=host.closest('.beat'),W_=[26,14],ROWS=4,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ',rows=[];
  for(let r=0;r<ROWS;r++){const row=document.createElement('div');row.className='sfr'+(r===0?' cur':'');row.style.setProperty('--i',r);const cols=W_.map((w,ci)=>{const c=document.createElement('span');c.className='sfc'+(ci===1?' c':'');const cells=[];for(let q=0;q<w;q++){const i=document.createElement('i');i.textContent=' ';c.appendChild(i);cells.push(i)}row.appendChild(c);return cells});host.appendChild(row);rows.push({cols,target:null,from:0})}
  const pad=(t,w)=>{t=t.slice(0,w);return t+' '.repeat(w-t.length)};let lastM=-2;
  let tOn=0;setInterval(()=>{if(!beat.classList.contains('on')){lastM=-2;tOn=0;return}const now=performance.now()/1000;

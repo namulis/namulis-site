@@ -316,6 +316,17 @@ body.intro #hud,body.intro #bar{opacity:0;pointer-events:none}
 .rtw .sf.rt{margin-top:.5em}
 @media (max-aspect-ratio:1/1){.rtw{top:auto;bottom:4.2em}.rtw .sfr:nth-child(n+3){display:none}.rtw .sf{font-size:9px}.rtw .sfc{gap:1px}.rtw .sfr{gap:.5em}}
 .sub .btns{margin-top:12px}.sub .btns button{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#taphint{position:fixed;inset:0;z-index:60;display:flex;opacity:0;transition:opacity .6s ease;pointer-events:none;font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#EFE7D4}
+#taphint.on{opacity:1;pointer-events:auto}
+#taphint .thl{width:25%;display:flex;align-items:center;justify-content:center;background:rgba(10,22,17,.78);border-right:1px dashed rgba(239,231,212,.35)}
+#taphint .thr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(10,22,17,.62)}
+#taphint .rings{position:relative;width:64px;height:64px}
+#taphint .rings i{position:absolute;inset:0;border:1px solid #D1A866;border-radius:50%;animation:thr 2.4s ease-out infinite;opacity:0}
+#taphint .rings i:nth-child(2){animation-delay:.8s}#taphint .rings i:nth-child(3){animation-delay:1.6s}
+#taphint .rings b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#D1A866}
+@keyframes thr{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+#taphint .thlb{color:#D1A866;font-size:13px}#taphint .thsb{opacity:.75;text-align:center;padding:0 16px}
+@media (max-width:820px){#taphint{font-size:10px}#taphint .thl span{writing-mode:vertical-rl;transform:rotate(180deg)}}
 </style>
 </head>
 <body data-tone="night" class="intro">
@@ -910,7 +921,7 @@ function splitWords(){for(const h of $$('.split')){const base=+(h.dataset.d||0);
 const rail=$('#rail');CHN.forEach((c,i)=>{const li=document.createElement('li');li.innerHTML=c+'<i></i>';li.onclick=ev=>{ev.stopPropagation();go(beats.findIndex(b=>+b.dataset.ch===i))};rail.appendChild(li)});
 function hud(n){const b=beats[n],ch=+b.dataset.ch;$('#ct').textContent=String(n+1).padStart(2,'0')+' / '+beats.length;$('#bar i').style.width=((n+1)/beats.length*100)+'%';document.body.classList.toggle('intro',n===0);document.body.classList.toggle('atoc',n===1);document.body.classList.toggle('method',b.hasAttribute('data-method'));
  [...rail.children].forEach((li,i)=>{const ids=beats.map((x,j)=>+x.dataset.ch===i?j:-1).filter(j=>j>=0),p=i<ch?1:i>ch?0:(ids.indexOf(n)+1)/ids.length;li.classList.toggle('on',i===ch);li.classList.toggle('done',i<ch);li.querySelector('i').style.width=(p*100)+'%'})}
-function go(n,ox,oy){n=clamp(n,0,beats.length-1);if(n===idx)return;const old=idx,prev=beats[idx],next=beats[n];
+function go(n,ox,oy){n=clamp(n,0,beats.length-1);if(n===idx)return;if(n>=2)tapHint();const old=idx,prev=beats[idx],next=beats[n];
  const pg=prev?prev.dataset.grp||null:null,pa=prev?+(prev.dataset.arg||0):0,same=!!pg&&pg===next.dataset.grp;
  if(prev){prev.classList.remove('on','cont');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),650)}
  next.classList.toggle('cont',same);next.classList.add('on');idx=n;try{history.replaceState(null,'','#'+(n+1))}catch(e){}
@@ -942,7 +953,7 @@ addEventListener('keydown',ev=>{if(panelOpen()){if(ev.key==='Escape')togglePanel
 let swipe=false,tx0=0,ty0=0;
 addEventListener('touchstart',ev=>{const t=ev.touches[0];tx0=t.clientX;ty0=t.clientY;swipe=false},{passive:true});
 addEventListener('touchend',ev=>{if(panelOpen())return;const t=ev.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){swipe=true;auInit();if(dx<0){idx===beats.length-1?0:go(idx+1,t.clientX,t.clientY)}else go(idx-1,t.clientX,t.clientY)}},{passive:true});
-$('#story').addEventListener('click',ev=>{if(swipe){swipe=false;return}if(ev.target.closest('a,button,.mail'))return;auInit();const x=ev.clientX;if(x<W*.25&&idx>0)go(idx-1,ev.clientX,ev.clientY);else if(idx===beats.length-1&&HOMEURL)goHome();else go(idx+1,ev.clientX,ev.clientY)});
+$('#story').addEventListener('click',ev=>{if(swipe){swipe=false;return}if(ev.target.closest('a,button,.mail'))return;auInit();const x=ev.clientX;if(x<W*.25&&idx>0)go(idx-1,ev.clientX,ev.clientY);else if(idx===beats.length-1)return;else go(idx+1,ev.clientX,ev.clientY)});
 addEventListener('mousemove',ev=>{if(!coarse){mx=ev.clientX;my=ev.clientY}});addEventListener('mouseleave',()=>{mx=my=-1e4});
 $('#begin').onclick=ev=>{ev.stopPropagation();auInit();go(1,ev.clientX,ev.clientY)};
 $('#tocb').onclick=ev=>{ev.stopPropagation();go(1)};
@@ -986,10 +997,18 @@ window.__go=go;window.__clock=()=>clock;
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();window.__go&&window.__go(+b.dataset.go)}));
 const sf=document.getElementById('subf');if(sf){['click','keydown','pointerdown','touchend'].forEach(t=>sf.addEventListener(t,e=>e.stopPropagation()))}
 </script>
+<div id="taphint" aria-hidden="true"><div class="thl"><span>← Back</span></div><div class="thr"><span class="rings"><i></i><i></i><i></i><b></b></span><span class="thlb" id="thlab">Tap to move on</span><span class="thsb" id="thsub">Forward →</span></div></div>
 <script>
 document.querySelectorAll('.types').forEach(t=>['click','pointerdown','touchend','touchstart','wheel'].forEach(ev=>t.addEventListener(ev,e=>e.stopPropagation(),{passive:true})));
 
 document.querySelectorAll('.trk .ty').forEach(t=>t.addEventListener('click',()=>{const o=t.classList.contains('open');document.querySelectorAll('.trk .ty.open').forEach(x=>x.classList.remove('open'));if(!o)t.classList.add('open')}));
+
+function tapHint(){let seen=0;try{seen=sessionStorage.getItem('nmTap')}catch(e){}if(seen||tapHint.done)return;tapHint.done=1;try{sessionStorage.setItem('nmTap','1')}catch(e){}
+ const h=document.getElementById('taphint');if(!h)return;const touch=matchMedia('(hover:none)').matches;
+ document.getElementById('thlab').textContent=(touch?'Tap':'Click')+' to move on';document.getElementById('thsub').textContent=touch?'Right: forward · Left: back':'Forward → · or use the arrow keys';
+ const hide=ev=>{if(ev){ev.stopPropagation();ev.preventDefault()}h.classList.remove('on');clearTimeout(tm)};
+ h.addEventListener('pointerdown',hide,{once:true});h.addEventListener('click',e=>{e.stopPropagation()},{once:true});
+ let tm;setTimeout(()=>{h.classList.add('on');tm=setTimeout(hide,5500)},1100)}
 </script>
 </body>
 </html>
